@@ -1,0 +1,2426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 4 — Web Dev Basics</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0EA5E9;
+            --secondary: #14B8A6;
+            --accent: #F59E0B;
+            --bg-panel: #FAFAFA;
+            --text-slate: #475569;
+            --text-dark: #1E293B;
+            --white: #FFFFFF;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-slate);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            background: var(--white);
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 32px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-slate);
+            font-weight: 500;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a:focus {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+
+        .progress-container {
+            height: 4px;
+            background: #E2E8F0;
+            position: relative;
+        }
+
+        #progressBar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px;
+        }
+
+        .section, .page {
+            display: none;
+            animation: fadeIn 0.3s ease;
+            margin-block: 48px;
+        }
+
+        .section.active, .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+            color: var(--primary);
+        }
+
+        .section-header p {
+            font-size: 1.125rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Cards and Grid */
+        .card-grid, .video-grid, .resource-grid {
+            display: grid;
+            gap: 24px;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            align-items: stretch;
+            margin-bottom: 48px;
+        }
+
+        .card {
+            background: var(--bg-panel);
+            padding: 24px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            min-height: 300px;
+            overflow-wrap: anywhere;
+            word-break: normal;
+        }
+
+        .card > *:last-child {
+            margin-top: auto;
+        }
+
+        .card h3 {
+            flex-shrink: 0;
+        }
+
+        .card p {
+            flex-grow: 1;
+            margin-bottom: 16px;
+        }
+
+        .card .btn {
+            flex-shrink: 0;
+            margin-top: auto;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 16px;
+            color: var(--primary);
+        }
+
+        .card p {
+            flex-grow: 1;
+            margin-bottom: 16px;
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        /* Code Blocks */
+        .code-block {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 0;
+            border-radius: var(--radius);
+            font-family: 'Courier New', 'Monaco', 'Menlo', monospace;
+            font-size: 0.875rem;
+            overflow-x: auto;
+            margin: 24px 0;
+            position: relative;
+            border: 1px solid #334155;
+        }
+
+        .code-block pre {
+            margin: 0;
+            padding: 24px 24px 24px 60px;
+            white-space: pre;
+            overflow-x: auto;
+            counter-reset: line;
+            position: relative;
+        }
+
+        .code-block pre::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 48px;
+            background: #1e293b;
+            border-right: 1px solid #334155;
+        }
+
+        .code-block pre code {
+            display: block;
+            line-height: 1.5;
+        }
+
+        .code-block pre code .line {
+            display: block;
+            position: relative;
+            padding-left: 0;
+        }
+
+        .code-block pre code .line::before {
+            counter-increment: line;
+            content: counter(line);
+            position: absolute;
+            left: -48px;
+            color: #64748b;
+            font-size: 0.75rem;
+            text-align: right;
+            width: 24px;
+        }
+
+        .code-block .copy-btn {
+            position: absolute;
+            top: 8px;
+            right: 16px;
+            background: var(--primary);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            z-index: 10;
+            border: none;
+            transition: background 0.2s;
+        }
+
+        .code-block .copy-btn:hover {
+            background: #0284C7;
+        }
+
+        .code-block .copy-btn:focus {
+            outline: 2px solid white;
+            outline-offset: 2px;
+        }
+
+        /* Quick Check */
+        .quick-check {
+            background: var(--bg-panel);
+            padding: 24px;
+            border-radius: var(--radius);
+            margin: 32px 0;
+            border-left: 4px solid var(--accent);
+        }
+
+        .quick-check h3 {
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+
+        .quiz-button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .quiz-button:hover {
+            background: #D97706;
+        }
+
+        .quiz-button:focus {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .quiz-results {
+            margin-top: 16px;
+            padding: 16px;
+            background: white;
+            border-radius: 8px;
+            display: none;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0284C7;
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #0F766E;
+        }
+
+        .btn:focus {
+            outline: 2px solid currentColor;
+            outline-offset: 2px;
+        }
+
+        /* Enhanced focus visibility */
+        button:focus,
+        a:focus,
+        input:focus,
+        textarea:focus,
+        select:focus,
+        [tabindex]:focus {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+
+        /* Ensure interactive elements are keyboard accessible */
+        [onclick]:not(button):not(a) {
+            cursor: pointer;
+            outline: none;
+        }
+
+        [onclick]:not(button):not(a):focus {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        /* Aria live regions */
+        [aria-live] {
+            position: relative;
+        }
+
+        /* Mobile Responsive */
+        /* Text wrapping and overflow */
+        h1, h2, h3, h4, h5, h6, a, button {
+            word-break: normal;
+            overflow-wrap: anywhere;
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Panel overlap prevention */
+        .card, .quick-check, .hero, .section-header {
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                gap: 16px;
+                padding: 16px;
+            }
+
+            .nav-links {
+                gap: 16px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .main-content {
+                padding: 16px;
+            }
+
+            .section-header h1 {
+                font-size: 2rem;
+            }
+
+            .card-grid, .video-grid, .resource-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .code-block pre {
+                padding: 16px 16px 16px 48px;
+                font-size: 0.75rem;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 64px 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            margin: -32px -32px 48px -32px;
+            border-radius: 0 0 24px 24px;
+        }
+
+        .hero h1 {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 24px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 32px;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                margin: -16px -16px 32px -16px;
+                padding: 48px 16px;
+            }
+
+            .hero h1 {
+                font-size: 2.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <a href="#home" class="logo">🌟 Unit 4 — Web Dev Basics</a>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#html" class="nav-link">HTML</a></li>
+                <li><a href="#css" class="nav-link">CSS</a></li>
+                <li><a href="#javascript" class="nav-link">JavaScript</a></li>
+                <li><a href="#accessibility" class="nav-link">Accessibility</a></li>
+                <li><a href="#labs" class="nav-link">Play & Labs</a></li>
+                <li><a href="#build" class="nav-link">Build Site</a></li>
+            </ul>
+        </nav>
+        <div class="progress-container">
+            <div id="progressBar"></div>
+        </div>
+    </header>
+
+    <!-- Screen Reader Live Region -->
+    <div id="sr-announce" aria-live="polite" aria-atomic="true" style="position:absolute;left:-9999px;height:1px;width:1px;overflow:hidden;"></div>
+
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="page active" aria-current="page">
+            <div class="hero">
+                <h1 tabindex="-1">Build Web Pages! 🎉</h1>
+                <p>HTML builds the parts, CSS makes them look nice, JavaScript makes them do things.</p>
+                <button class="btn btn-primary" onclick="navigateToSection('html')">Start Learning</button>
+            </div>
+
+            <div class="section-header">
+                <h2>What You'll Learn</h2>
+                <p>A comprehensive journey through modern web development fundamentals</p>
+            </div>
+
+            <div class="card-grid" style="grid-template-columns: repeat(4, 1fr); max-width: 1000px; margin: 0 auto;">
+                <div class="card">
+                    <div class="card-icon">🏗️</div>
+                    <h3>Build Pages</h3>
+                    <p>Use HTML to add titles, paragraphs, pictures, and links.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🎨</div>
+                    <h3>Style Pages</h3>
+                    <p>Pick colors, fonts, and spacing so pages are easy to read.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">⚡</div>
+                    <h3>Add Interactivity</h3>
+                    <p>Make buttons react and text change when you click.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">♿</div>
+                    <h3>Make it Accessible</h3>
+                    <p>Write pages everyone can use, including keyboard users.</p>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 64px; margin-bottom: 64px;">
+                <h2>Helpful Videos</h2>
+                <p>Watch and learn the basics step by step</p>
+            </div>
+
+            <div class="card-grid" style="grid-template-columns: repeat(4, 1fr);">
+                <div class="card">
+                    <div style="width: 100%; height: 160px; background: #E2E8F0; border-radius: 8px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; font-size: 2rem;">🎯</div>
+                    <h3>HTML, CSS, JavaScript Explained</h3>
+                    <p>Perfect 4-minute overview of all three web technologies! See how HTML structures content, CSS styles it, and JavaScript makes it interactive.</p>
+                    <a href="https://youtu.be/gT0Lh1eYk78" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; margin-top: 16px; text-align: center;">🎬 Watch Video</a>
+                </div>
+                <div class="card">
+                    <div style="width: 100%; height: 160px; background: #E2E8F0; border-radius: 8px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; font-size: 2rem;">🏗️</div>
+                    <h3>HTML - Introduction - W3Schools.com</h3>
+                    <p>Quick and engaging overview of HTML fundamentals. Learn what HTML is, how it works, and see basic tags in action.</p>
+                    <a href="https://youtu.be/it1rTvBcfRg" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; margin-top: 16px; text-align: center;">🎬 Watch Video</a>
+                </div>
+                <div class="card">
+                    <div style="width: 100%; height: 160px; background: #E2E8F0; border-radius: 8px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; font-size: 2rem;">🎨</div>
+                    <h3>CSS - Introduction - W3Schools.com</h3>
+                    <p>Fast-paced introduction to CSS styling. Discover how to make websites beautiful with colors, layouts, and animations.</p>
+                    <a href="https://youtu.be/AGDDdsiZ0Ko" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; margin-top: 16px; text-align: center;">🎬 Watch Video</a>
+                </div>
+                <div class="card">
+                    <div style="width: 100%; height: 160px; background: #E2E8F0; border-radius: 8px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; font-size: 2rem;">⚡</div>
+                    <h3>JavaScript - Introduction - W3Schools.com</h3>
+                    <p>Lightning-fast JavaScript overview. Learn about variables, functions, and DOM manipulation to make websites interactive.</p>
+                    <a href="https://youtu.be/zofMnllkVfI" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; margin-top: 16px; text-align: center;">🎬 Watch Video</a>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 64px; margin-bottom: 64px;">
+                <h2>📚 Web Words Made Simple</h2>
+                <p>Quick definitions of important web development terms</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; max-width: 1000px; margin: 0 auto;">
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">HTML</h4>
+                    <p style="font-size: 0.9rem;">HyperText Markup Language - the foundation code that creates the structure and content of web pages using tags like headings, paragraphs, and links</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">CSS</h4>
+                    <p style="font-size: 0.9rem;">Cascading Style Sheets - the styling language that controls how web pages look, including colors, fonts, spacing, and layout arrangements</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">JavaScript</h4>
+                    <p style="font-size: 0.9rem;">The programming language that adds interactive behavior to websites, making buttons clickable and content change dynamically</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Tag</h4>
+                    <p style="font-size: 0.9rem;">HTML elements wrapped in angle brackets that define different parts of content, like &lt;h1&gt; for headings or &lt;p&gt; for paragraphs</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Attribute</h4>
+                    <p style="font-size: 0.9rem;">Additional information added inside HTML tags to provide extra details, like href for links or src for images</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Alt Text</h4>
+                    <p style="font-size: 0.9rem;">Alternative text that describes images for screen readers and users who can't see pictures, making websites accessible to everyone</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Selector</h4>
+                    <p style="font-size: 0.9rem;">CSS code that targets specific HTML elements to apply styling, like choosing all headings or elements with certain classes</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Contrast</h4>
+                    <p style="font-size: 0.9rem;">The visual difference between text and background colors that ensures content is readable for all users, including those with vision differences</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Element</h4>
+                    <p style="font-size: 0.9rem;">A complete HTML component made of opening tag, content, and closing tag that represents a specific part of a web page structure</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- HTML Section -->
+        <section id="html" class="page">
+            <div class="section-header">
+                <h1 tabindex="-1">HTML Basics 📝</h1>
+                <p>HTML is like the bones of a page. It tells the browser what each part is.</p>
+            </div>
+
+            <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); max-width: 1000px; margin: 0 auto;">
+                <div class="card">
+                    <div class="card-icon">🏷️</div>
+                    <h3>Tags</h3>
+                    <p>Tags are labels like &lt;h1&gt; or &lt;p&gt; that mark pieces.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📰</div>
+                    <h3>Headings & Paragraphs</h3>
+                    <p>Use one &lt;h1&gt; for the main title. Use &lt;h2&gt;, &lt;h3&gt; for sections. Write sentences in &lt;p&gt;.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🔗</div>
+                    <h3>Links & Images</h3>
+                    <p>Links use &lt;a href='…'&gt;…&lt;/a&gt;. Images use &lt;img src alt&gt; with a helpful alt sentence.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📋</div>
+                    <h3>Lists</h3>
+                    <p>&lt;ul&gt; for bullets, &lt;ol&gt; for steps; items go in &lt;li&gt;.</p>
+                </div>
+            </div>
+
+            <h2>Mini Example</h2>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCodeBlock(this)">Copy</button>
+                <pre><code><span class="line">&lt;!DOCTYPE html&gt;</span>
+<span class="line">&lt;html&gt;</span>
+<span class="line">  &lt;head&gt;&lt;title&gt;My First Page&lt;/title&gt;&lt;/head&gt;</span>
+<span class="line">  &lt;body&gt;</span>
+<span class="line">    &lt;h1&gt;Hello!&lt;/h1&gt;</span>
+<span class="line">    &lt;p&gt;I'm learning web dev.&lt;/p&gt;</span>
+<span class="line">    &lt;a href="https://www.w3schools.com/html/"&gt;A helpful site&lt;/a&gt;</span>
+<span class="line">    &lt;img src="cat.png" alt="Smiling gray cat looking up"&gt;</span>
+<span class="line">  &lt;/body&gt;</span>
+<span class="line">&lt;/html&gt;</span></code></pre>
+            </div>
+
+            <div style="text-align: center; margin: 32px 0; padding: 24px; background: var(--bg-panel); border-radius: var(--radius);">
+                <a href="https://www.w3schools.com/html/tryit.asp?filename=tryhtml_basic" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Try in W3Schools</a>
+            </div>
+
+            <div class="quick-check">
+                <h3>Quick Check: HTML Basics</h3>
+                <p>Test your understanding of HTML fundamentals</p>
+                <button class="quiz-button" onclick="showQuiz('html')">Take Quiz</button>
+                <div id="htmlQuiz" class="quiz-results">
+                    <div style="margin-bottom: 16px;">
+                        <p><strong>Question 1:</strong> What do HTML tags do?</p>
+                        <p><strong>Answer:</strong> They tell the browser what each piece of content is (like a heading or paragraph).</p>
+                    </div>
+                    <div style="margin-bottom: 16px;">
+                        <p><strong>Question 2:</strong> How many &lt;h1&gt; tags should a page have?</p>
+                        <p><strong>Answer:</strong> Just one - it's the main title of the page.</p>
+                    </div>
+                    <div>
+                        <p><strong>Question 3:</strong> What does the alt attribute do for images?</p>
+                        <p><strong>Answer:</strong> It describes the image for people who can't see it.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 64px; margin-bottom: 64px;">
+                <h2>Helpful Videos</h2>
+                <p>Watch and learn the basics step by step</p>
+            </div>
+
+            <div class="card-grid" style="grid-template-columns: repeat(4, 1fr);">
+                <div class="card">
+                    <div style="width: 100%; height: 160px; background: #E2E8F0; border-radius: 8px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; font-size: 2rem;">🎯</div>
+                    <h3>HTML, CSS, JavaScript Explained</h3>
+                    <p>Perfect 4-minute overview of all three web technologies! See how HTML structures content, CSS styles it, and JavaScript makes it interactive.</p>
+                    <a href="https://youtu.be/gT0Lh1eYk78" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; margin-top: 16px; text-align: center;">🎬 Watch Video</a>
+                </div>
+                <div class="card">
+                    <div style="width: 100%; height: 160px; background: #E2E8F0; border-radius: 8px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; font-size: 2rem;">🏗️</div>
+                    <h3>HTML - Introduction - W3Schools.com</h3>
+                    <p>Quick and engaging overview of HTML fundamentals. Learn what HTML is, how it works, and see basic tags in action.</p>
+                    <a href="https://youtu.be/it1rTvBcfRg" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; margin-top: 16px; text-align: center;">🎬 Watch Video</a>
+                </div>
+                <div class="card">
+                    <div style="width: 100%; height: 160px; background: #E2E8F0; border-radius: 8px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; font-size: 2rem;">🎨</div>
+                    <h3>CSS - Introduction - W3Schools.com</h3>
+                    <p>Fast-paced introduction to CSS styling. Discover how to make websites beautiful with colors, layouts, and animations.</p>
+                    <a href="https://youtu.be/AGDDdsiZ0Ko" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; margin-top: 16px; text-align: center;">🎬 Watch Video</a>
+                </div>
+                <div class="card">
+                    <div style="width: 100%; height: 160px; background: #E2E8F0; border-radius: 8px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; font-size: 2rem;">⚡</div>
+                    <h3>JavaScript - Introduction - W3Schools.com</h3>
+                    <p>Lightning-fast JavaScript overview. Learn about variables, functions, and DOM manipulation to make websites interactive.</p>
+                    <a href="https://youtu.be/zofMnllkVfI" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; margin-top: 16px; text-align: center;">🎬 Watch Video</a>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 64px; margin-bottom: 64px;">
+                <h2>📚 Web Words Made Simple</h2>
+                <p>Quick definitions of important web development terms</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; max-width: 1000px; margin: 0 auto;">
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">HTML</h4>
+                    <p style="font-size: 0.9rem;">HyperText Markup Language - the foundation code that creates the structure and content of web pages using tags like headings, paragraphs, and links</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">CSS</h4>
+                    <p style="font-size: 0.9rem;">Cascading Style Sheets - the styling language that controls how web pages look, including colors, fonts, spacing, and layout arrangements</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">JavaScript</h4>
+                    <p style="font-size: 0.9rem;">The programming language that adds interactive behavior to websites, making buttons clickable and content change dynamically</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Tag</h4>
+                    <p style="font-size: 0.9rem;">HTML elements wrapped in angle brackets that define different parts of content, like &lt;h1&gt; for headings or &lt;p&gt; for paragraphs</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Attribute</h4>
+                    <p style="font-size: 0.9rem;">Additional information added inside HTML tags to provide extra details, like href for links or src for images</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Alt Text</h4>
+                    <p style="font-size: 0.9rem;">Alternative text that describes images for screen readers and users who can't see pictures, making websites accessible to everyone</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Selector</h4>
+                    <p style="font-size: 0.9rem;">CSS code that targets specific HTML elements to apply styling, like choosing all headings or elements with certain classes</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Contrast</h4>
+                    <p style="font-size: 0.9rem;">The visual difference between text and background colors that ensures content is readable for all users, including those with vision differences</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Element</h4>
+                    <p style="font-size: 0.9rem;">A complete HTML component made of opening tag, content, and closing tag that represents a specific part of a web page structure</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CSS Section -->
+        <section id="css" class="page">
+            <div class="section-header">
+                <h1 tabindex="-1">CSS Basics 🎨</h1>
+                <p>CSS decides colors, sizes, spacing, and layout.</p>
+            </div>
+
+            <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); max-width: 1000px; margin: 0 auto;">
+                <div class="card">
+                    <div class="card-icon">📏</div>
+                    <h3>Typography Scale</h3>
+                    <div style="margin: 16px 0;">
+                        <div style="font-size: 48px; line-height: 1.2; margin-bottom: 8px;">H1</div>
+                        <div style="font-size: 32px; line-height: 1.3; margin-bottom: 8px;">H2</div>
+                        <div style="font-size: 24px; line-height: 1.4; margin-bottom: 8px;">H3</div>
+                        <div style="font-size: 20px; line-height: 1.5; margin-bottom: 8px;">Lead text</div>
+                        <div style="font-size: 16px; line-height: 1.6; margin-bottom: 8px;">Body text</div>
+                        <div style="font-size: 14px; line-height: 1.6;">Caption</div>
+                    </div>
+                    <p style="font-size: 0.9rem;">Bigger = more important. Keep line-height ~1.6 so reading feels relaxed.</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">📐</div>
+                    <h3>Spacing System</h3>
+                    <p>Use 8px steps (8/16/24/32/40). You may use 4px when space is tight.</p>
+                    <div style="display: flex; gap: 8px; margin: 16px 0; flex-wrap: wrap;">
+                        <span style="background: #E5E7EB; padding: 4px 8px; border-radius: 4px; font-size: 0.8rem;">Tight</span>
+                        <span style="background: #D1D5DB; padding: 8px 12px; border-radius: 4px; font-size: 0.8rem;">Comfy</span>
+                        <span style="background: #9CA3AF; padding: 12px 16px; border-radius: 4px; font-size: 0.8rem; color: white;">Roomy</span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">🎨</div>
+                    <h3>Colors</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0;">
+                        <div style="background: #111827; color: white; padding: 8px; border-radius: 4px; text-align: center; font-size: 0.8rem;">Ink<br>#111827</div>
+                        <div style="background: #6B7280; color: white; padding: 8px; border-radius: 4px; text-align: center; font-size: 0.8rem;">Muted<br>#6B7280</div>
+                        <div style="background: #E5E7EB; padding: 8px; border-radius: 4px; text-align: center; font-size: 0.8rem;">Border<br>#E5E7EB</div>
+                        <div style="background: #F9FAFB; padding: 8px; border-radius: 4px; text-align: center; font-size: 0.8rem; border: 1px solid #E5E7EB;">Panel<br>#F9FAFB</div>
+                    </div>
+                    <p style="font-size: 0.9rem;">Use a main color, a helper color, and a pop color (60-30-10).</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">📦</div>
+                    <h3>Box Model</h3>
+                    <div style="background: #F3F4F6; padding: 16px; border-radius: 8px; margin: 16px 0; text-align: center;">
+                        <div style="background: #FEF3C7; padding: 8px; border-radius: 4px; margin-bottom: 8px;">Margin</div>
+                        <div style="background: #DBEAFE; padding: 8px; border-radius: 4px; margin-bottom: 8px;">Border</div>
+                        <div style="background: #D1FAE5; padding: 8px; border-radius: 4px; margin-bottom: 8px;">Padding</div>
+                        <div style="background: #FEE2E2; padding: 8px; border-radius: 4px;">Content</div>
+                    </div>
+                    <p style="font-size: 0.9rem;">Margin→Border→Padding→Content</p>
+                </div>
+            </div>
+
+            <h2>Layout Patterns</h2>
+            
+            <h3>A) Two-Column Feature (stacks on mobile)</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCodeBlock(this)">Copy</button>
+                <pre><code><span class="line">.feature {</span>
+<span class="line">    display: grid;</span>
+<span class="line">    grid-template-columns: 1fr 1fr;</span>
+<span class="line">    gap: 32px;</span>
+<span class="line">    margin: 32px 0;</span>
+<span class="line">}</span>
+<span class="line"></span>
+<span class="line">@media (max-width: 768px) {</span>
+<span class="line">    .feature {</span>
+<span class="line">        grid-template-columns: 1fr;</span>
+<span class="line">    }</span>
+<span class="line">}</span></code></pre>
+            </div>
+
+            <h3>B) Responsive Card Grid</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCodeBlock(this)">Copy</button>
+                <pre><code><span class="line">.card-grid {</span>
+<span class="line">    display: grid;</span>
+<span class="line">    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));</span>
+<span class="line">    gap: 24px;</span>
+<span class="line">}</span>
+<span class="line"></span>
+<span class="line">.card {</span>
+<span class="line">    background: #F9FAFB;</span>
+<span class="line">    padding: 24px;</span>
+<span class="line">    border-radius: 8px;</span>
+<span class="line">    height: 100%; /* Cards align height per row */</span>
+<span class="line">}</span></code></pre>
+            </div>
+
+            <h2>Spacing for Rhythm</h2>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCodeBlock(this)">Copy</button>
+                <pre><code><span class="line">h1 { margin-bottom: 24px; }</span>
+<span class="line">h2 { margin-bottom: 16px; }</span>
+<span class="line">p { margin-bottom: 16px; }</span>
+<span class="line"></span>
+<span class="line">/* Keep the 8px rhythm */</span>
+<span class="line">.spacing-tight { margin: 8px; }</span>
+<span class="line">.spacing-comfy { margin: 16px; }</span>
+<span class="line">.spacing-roomy { margin: 32px; }</span></code></pre>
+            </div>
+
+            <div style="text-align: center; margin: 32px 0; padding: 24px; background: var(--bg-panel); border-radius: var(--radius);">
+                <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+                    <a href="https://www.w3schools.com/css/tryit.asp?filename=trycss_default" target="_blank" rel="noopener noreferrer" class="btn btn-primary">CSS TryIt</a>
+                    <a href="https://htmlcolorcodes.com/color-picker/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Color Picker</a>
+                </div>
+            </div>
+
+            <div class="quick-check">
+                <h3>Quick Check: CSS Basics</h3>
+                <p>Test your CSS knowledge</p>
+                <button class="quiz-button" onclick="showQuiz('css')">Take Quiz</button>
+                <div id="cssQuiz" class="quiz-results">
+                    <div style="margin-bottom: 16px;">
+                        <p><strong>Question 1:</strong> What does the box model include from outside to inside?</p>
+                        <p><strong>Answer:</strong> Margin → Border → Padding → Content</p>
+                    </div>
+                    <div style="margin-bottom: 16px;">
+                        <p><strong>Question 2:</strong> What spacing system should you use?</p>
+                        <p><strong>Answer:</strong> 8px steps (8/16/24/32/40) to keep things organized.</p>
+                    </div>
+                    <div>
+                        <p><strong>Question 3:</strong> What's the 60-30-10 color rule?</p>
+                        <p><strong>Answer:</strong> 60% main color, 30% helper color, 10% pop color for good balance.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 64px; margin-bottom: 64px;">
+                <h2>Helpful Videos</h2>
+                <p>Watch and learn the basics step by step</p>
+            </div>
+
+            <div class="card-grid" style="grid-template-columns: repeat(4, 1fr);">
+                <div class="card">
+                    <div style="width: 100%; height: 160px; background: #E2E8F0; border-radius: 8px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; font-size: 2rem;">🎯</div>
+                    <h3>HTML, CSS, JavaScript Explained</h3>
+                    <p>Perfect 4-minute overview of all three web technologies! See how HTML structures content, CSS styles it, and JavaScript makes it interactive.</p>
+                    <a href="https://youtu.be/gT0Lh1eYk78" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; margin-top: 16px; text-align: center;">🎬 Watch Video</a>
+                </div>
+                <div class="card">
+                    <div style="width: 100%; height: 160px; background: #E2E8F0; border-radius: 8px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; font-size: 2rem;">🏗️</div>
+                    <h3>HTML - Introduction - W3Schools.com</h3>
+                    <p>Quick and engaging overview of HTML fundamentals. Learn what HTML is, how it works, and see basic tags in action.</p>
+                    <a href="https://youtu.be/it1rTvBcfRg" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; margin-top: 16px; text-align: center;">🎬 Watch Video</a>
+                </div>
+                <div class="card">
+                    <div style="width: 100%; height: 160px; background: #E2E8F0; border-radius: 8px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; font-size: 2rem;">🎨</div>
+                    <h3>CSS - Introduction - W3Schools.com</h3>
+                    <p>Fast-paced introduction to CSS styling. Discover how to make websites beautiful with colors, layouts, and animations.</p>
+                    <a href="https://youtu.be/AGDDdsiZ0Ko" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; margin-top: 16px; text-align: center;">🎬 Watch Video</a>
+                </div>
+                <div class="card">
+                    <div style="width: 100%; height: 160px; background: #E2E8F0; border-radius: 8px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; font-size: 2rem;">⚡</div>
+                    <h3>JavaScript - Introduction - W3Schools.com</h3>
+                    <p>Lightning-fast JavaScript overview. Learn about variables, functions, and DOM manipulation to make websites interactive.</p>
+                    <a href="https://youtu.be/zofMnllkVfI" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; margin-top: 16px; text-align: center;">🎬 Watch Video</a>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 64px; margin-bottom: 64px;">
+                <h2>📚 Web Words Made Simple</h2>
+                <p>Quick definitions of important web development terms</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; max-width: 1000px; margin: 0 auto;">
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">HTML</h4>
+                    <p style="font-size: 0.9rem;">HyperText Markup Language - the foundation code that creates the structure and content of web pages using tags like headings, paragraphs, and links</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">CSS</h4>
+                    <p style="font-size: 0.9rem;">Cascading Style Sheets - the styling language that controls how web pages look, including colors, fonts, spacing, and layout arrangements</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">JavaScript</h4>
+                    <p style="font-size: 0.9rem;">The programming language that adds interactive behavior to websites, making buttons clickable and content change dynamically</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Tag</h4>
+                    <p style="font-size: 0.9rem;">HTML elements wrapped in angle brackets that define different parts of content, like &lt;h1&gt; for headings or &lt;p&gt; for paragraphs</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Attribute</h4>
+                    <p style="font-size: 0.9rem;">Additional information added inside HTML tags to provide extra details, like href for links or src for images</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Alt Text</h4>
+                    <p style="font-size: 0.9rem;">Alternative text that describes images for screen readers and users who can't see pictures, making websites accessible to everyone</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Selector</h4>
+                    <p style="font-size: 0.9rem;">CSS code that targets specific HTML elements to apply styling, like choosing all headings or elements with certain classes</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Contrast</h4>
+                    <p style="font-size: 0.9rem;">The visual difference between text and background colors that ensures content is readable for all users, including those with vision differences</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Element</h4>
+                    <p style="font-size: 0.9rem;">A complete HTML component made of opening tag, content, and closing tag that represents a specific part of a web page structure</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- JavaScript Section -->
+        <section id="javascript" class="page">
+            <div class="section-header">
+                <h1 tabindex="-1">JavaScript Basics ⚡</h1>
+                <p>JS listens for actions (like clicks) and changes the page.</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 48px;">
+                <div class="card" style="text-align: center;">
+                    <h3 style="font-size: 1rem; margin-bottom: 12px;">What is JS?</h3>
+                    <p style="font-size: 0.85rem; margin-bottom: 12px;">Button clicks → change text</p>
+                    <div style="background: #1E293B; color: #E2E8F0; padding: 8px; border-radius: 4px; font-family: monospace; font-size: 0.7rem; margin-bottom: 8px; text-align: left;">
+&lt;button id="btn"&gt;Click&lt;/button&gt;<br>
+&lt;p id="msg"&gt;Hello&lt;/p&gt;
+                    </div>
+                    <div style="background: #1E293B; color: #E2E8F0; padding: 8px; border-radius: 4px; font-family: monospace; font-size: 0.7rem; text-align: left;">
+btn.onclick = () =&gt; {<br>
+&nbsp;&nbsp;msg.textContent = "Hi!";<br>
+};
+                    </div>
+                    <div id="js-demo-1" style="margin-top: 8px; padding: 8px; background: #F0F9FF; border-radius: 4px; min-height: 20px; font-size: 0.8rem;" aria-live="polite">Ready to demo</div>
+                </div>
+
+                <div class="card" style="text-align: center;">
+                    <h3 style="font-size: 1rem; margin-bottom: 12px;">Variables & Data</h3>
+                    <p style="font-size: 0.85rem; margin-bottom: 12px;">String, number, boolean → show values</p>
+                    <div style="background: #1E293B; color: #E2E8F0; padding: 8px; border-radius: 4px; font-family: monospace; font-size: 0.7rem; margin-bottom: 8px; text-align: left;">
+&lt;p id="data"&gt;&lt;/p&gt;
+                    </div>
+                    <div style="background: #1E293B; color: #E2E8F0; padding: 8px; border-radius: 4px; font-family: monospace; font-size: 0.7rem; text-align: left;">
+let name = "Sam";<br>
+let age = 15;<br>
+let happy = true;<br>
+data.textContent = name + " is " + age;
+                    </div>
+                    <div id="js-demo-2" style="margin-top: 8px; padding: 8px; background: #F0F9FF; border-radius: 4px; min-height: 20px; font-size: 0.8rem;" aria-live="polite">Ready to demo</div>
+                </div>
+
+                <div class="card" style="text-align: center;">
+                    <h3 style="font-size: 1rem; margin-bottom: 12px;">Events & the DOM</h3>
+                    <p style="font-size: 0.85rem; margin-bottom: 12px;">getElementById, .textContent</p>
+                    <div style="background: #1E293B; color: #E2E8F0; padding: 8px; border-radius: 4px; font-family: monospace; font-size: 0.7rem; margin-bottom: 8px; text-align: left;">
+&lt;button id="change"&gt;Change&lt;/button&gt;<br>
+&lt;h2 id="title"&gt;Old Title&lt;/h2&gt;
+                    </div>
+                    <div style="background: #1E293B; color: #E2E8F0; padding: 8px; border-radius: 4px; font-family: monospace; font-size: 0.7rem; text-align: left;">
+const title = document.getElementById('title');<br>
+change.onclick = () =&gt; {<br>
+&nbsp;&nbsp;title.textContent = "New Title!";<br>
+};
+                    </div>
+                    <div id="js-demo-3" style="margin-top: 8px; padding: 8px; background: #F0F9FF; border-radius: 4px; min-height: 20px; font-size: 0.8rem;" aria-live="polite">Ready to demo</div>
+                </div>
+
+                <div class="card" style="text-align: center;">
+                    <h3 style="font-size: 1rem; margin-bottom: 12px;">Arrays & Random</h3>
+                    <p style="font-size: 0.85rem; margin-bottom: 12px;">Pick a random fact</p>
+                    <div style="background: #1E293B; color: #E2E8F0; padding: 8px; border-radius: 4px; font-family: monospace; font-size: 0.7rem; margin-bottom: 8px; text-align: left;">
+&lt;button id="fact"&gt;Random Fact&lt;/button&gt;<br>
+&lt;p id="output"&gt;&lt;/p&gt;
+                    </div>
+                    <div style="background: #1E293B; color: #E2E8F0; padding: 8px; border-radius: 4px; font-family: monospace; font-size: 0.7rem; text-align: left;">
+const facts = ["Cats sleep 16 hours", "Honey never spoils"];<br>
+fact.onclick = () =&gt; {<br>
+&nbsp;&nbsp;const random = Math.floor(Math.random() * facts.length);<br>
+&nbsp;&nbsp;output.textContent = facts[random];<br>
+};
+                    </div>
+                    <div id="js-demo-4" style="margin-top: 8px; padding: 8px; background: #F0F9FF; border-radius: 4px; min-height: 20px; font-size: 0.8rem;" aria-live="polite">Ready to demo</div>
+                </div>
+            </div>
+
+            <h2>Mini-Labs</h2>
+            <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-bottom: 48px;">
+                <div class="card" style="padding: 16px; display: flex; flex-direction: column; min-height: 500px;">
+                    <h3 style="font-size: 0.9rem; margin-bottom: 8px;">A) Click Counter</h3>
+                    <p style="font-size: 0.8rem; margin-bottom: 12px;"><strong>Goal:</strong> Add 1 each time.<br><strong>Hint:</strong> Start number at 0; update .textContent.</p>
+                    
+                    <div style="background: #1E293B; color: #E2E8F0; padding: 8px; border-radius: 4px; font-family: monospace; font-size: 0.65rem; margin-bottom: 6px; position: relative; cursor: pointer;" onclick="copyCode(this)">
+&lt;button id="counter-btn"&gt;Count&lt;/button&gt;<br>
+&lt;p id="count"&gt;0&lt;/p&gt;
+                        <span style="position: absolute; top: 4px; right: 8px; background: var(--primary); color: white; padding: 2px 6px; border-radius: 3px; font-size: 0.6rem;">Copy</span>
+                    </div>
+                    
+                    <div style="background: #1E293B; color: #E2E8F0; padding: 8px; border-radius: 4px; font-family: monospace; font-size: 0.65rem; margin-bottom: 12px; position: relative; cursor: pointer; flex-grow: 1;" onclick="copyCode(this)">
+let num = 0;<br>
+document.getElementById('counter-btn').onclick = () =&gt; {<br>
+&nbsp;&nbsp;num++;<br>
+&nbsp;&nbsp;document.getElementById('count').textContent = num;<br>
+};
+                        <span style="position: absolute; top: 4px; right: 8px; background: var(--primary); color: white; padding: 2px 6px; border-radius: 3px; font-size: 0.6rem;">Copy</span>
+                    </div>
+                    
+                    <div style="text-align: center; margin-bottom: 8px;">
+                        <button id="lab-counter-btn" class="btn btn-primary" style="font-size: 0.7rem; padding: 4px 8px; margin-right: 4px;">Count</button>
+                        <span id="lab-count" style="font-size: 0.8rem; font-weight: 600;">0</span>
+                    </div>
+                    
+                    <div style="display: flex; gap: 4px; margin-bottom: 8px;">
+                        <button onclick="runLabDemo('counter')" style="background: var(--secondary); color: white; border: none; padding: 4px 8px; border-radius: 4px; font-size: 0.7rem; cursor: pointer;">Run Demo</button>
+                        <button onclick="resetLabDemo('counter')" style="background: #6B7280; color: white; border: none; padding: 4px 8px; border-radius: 4px; font-size: 0.7rem; cursor: pointer;">Reset</button>
+                    </div>
+                    
+                    <a href="https://www.w3schools.com/js/tryit.asp?filename=tryjs_events_onclick" target="_blank" rel="noopener noreferrer" style="display: block; background: var(--accent); color: white; text-align: center; padding: 4px 8px; border-radius: 4px; text-decoration: none; font-size: 0.7rem; margin-top: auto;">Try in W3Schools</a>
+                </div>
+
+                <div class="card" style="padding: 16px; display: flex; flex-direction: column; min-height: 500px;">
+                    <h3 style="font-size: 0.9rem; margin-bottom: 8px;">B) Light/Dark Mode</h3>
+                    <p style="font-size: 0.8rem; margin-bottom: 12px;"><strong>Goal:</strong> Toggle a .dark class. Make contrast readable.</p>
+                    
+                    <div style="background: #1E293B; color: #E2E8F0; padding: 8px; border-radius: 4px; font-family: monospace; font-size: 0.65rem; margin-bottom: 6px; position: relative; cursor: pointer;" onclick="copyCode(this)">
+&lt;button id="theme-btn"&gt;Toggle Mode&lt;/button&gt;<br>
+&lt;div id="content" class="light"&gt;Sample content&lt;/div&gt;
+                        <span style="position: absolute; top: 4px; right: 8px; background: var(--primary); color: white; padding: 2px 6px; border-radius: 3px; font-size: 0.6rem;">Copy</span>
+                    </div>
+                    
+                    <div style="background: #1E293B; color: #E2E8F0; padding: 8px; border-radius: 4px; font-family: monospace; font-size: 0.65rem; margin-bottom: 12px; position: relative; cursor: pointer; flex-grow: 1;" onclick="copyCode(this)">
+document.getElementById('theme-btn').onclick = () =&gt; {<br>
+&nbsp;&nbsp;const content = document.getElementById('content');<br>
+&nbsp;&nbsp;content.classList.toggle('dark');<br>
+};<br><br>
+.light { background: white; color: black; }<br>
+.dark { background: #1a1a1a; color: white; }
+                        <span style="position: absolute; top: 4px; right: 8px; background: var(--primary); color: white; padding: 2px 6px; border-radius: 3px; font-size: 0.6rem;">Copy</span>
+                    </div>
+                    
+                    <div id="lab-theme-demo" style="text-align: center; margin-bottom: 8px; padding: 8px; border-radius: 4px; background: white; color: black; border: 1px solid #ccc; transition: all 0.3s;">
+                        <button id="lab-theme-btn" class="btn btn-primary" style="font-size: 0.7rem; padding: 4px 8px;">Toggle Mode</button>
+                        <p style="margin: 4px 0; font-size: 0.8rem;">Sample content</p>
+                    </div>
+                    
+                    <div style="display: flex; gap: 4px; margin-bottom: 8px;">
+                        <button onclick="runLabDemo('theme')" style="background: var(--secondary); color: white; border: none; padding: 4px 8px; border-radius: 4px; font-size: 0.7rem; cursor: pointer;">Run Demo</button>
+                        <button onclick="resetLabDemo('theme')" style="background: #6B7280; color: white; border: none; padding: 4px 8px; border-radius: 4px; font-size: 0.7rem; cursor: pointer;">Reset</button>
+                    </div>
+                    
+                    <a href="https://www.w3schools.com/js/tryit.asp?filename=tryjs_dom_css" target="_blank" rel="noopener noreferrer" style="display: block; background: var(--accent); color: white; text-align: center; padding: 4px 8px; border-radius: 4px; text-decoration: none; font-size: 0.7rem; margin-top: auto;">Try in W3Schools</a>
+                </div>
+
+                <div class="card" style="padding: 16px; display: flex; flex-direction: column; min-height: 500px;">
+                    <h3 style="font-size: 0.9rem; margin-bottom: 8px;">C) Change Text</h3>
+                    <p style="font-size: 0.8rem; margin-bottom: 12px;"><strong>Goal:</strong> Replace the sentence, then reset.</p>
+                    
+                    <div style="background: #1E293B; color: #E2E8F0; padding: 8px; border-radius: 4px; font-family: monospace; font-size: 0.65rem; margin-bottom: 6px; position: relative; cursor: pointer;" onclick="copyCode(this)">
+&lt;button id="change-btn"&gt;Change Text&lt;/button&gt;<br>
+&lt;p id="text"&gt;This is the original sentence.&lt;/p&gt;
+                        <span style="position: absolute; top: 4px; right: 8px; background: var(--primary); color: white; padding: 2px 6px; border-radius: 3px; font-size: 0.6rem;">Copy</span>
+                    </div>
+                    
+                    <div style="background: #1E293B; color: #E2E8F0; padding: 8px; border-radius: 4px; font-family: monospace; font-size: 0.65rem; margin-bottom: 12px; position: relative; cursor: pointer; flex-grow: 1;" onclick="copyCode(this)">
+document.getElementById('change-btn').onclick = () =&gt; {<br>
+&nbsp;&nbsp;const text = document.getElementById('text');<br>
+&nbsp;&nbsp;if (text.textContent === 'This is the original sentence.') {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;text.textContent = 'Now the text has changed!';<br>
+&nbsp;&nbsp;} else {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;text.textContent = 'This is the original sentence.';<br>
+&nbsp;&nbsp;}<br>
+};
+                        <span style="position: absolute; top: 4px; right: 8px; background: var(--primary); color: white; padding: 2px 6px; border-radius: 3px; font-size: 0.6rem;">Copy</span>
+                    </div>
+                    
+                    <div style="text-align: center; margin-bottom: 8px;">
+                        <button id="lab-change-btn" class="btn btn-primary" style="font-size: 0.7rem; padding: 4px 8px; margin-bottom: 4px;">Change Text</button>
+                        <p id="lab-text" style="font-size: 0.8rem; margin: 0;">This is the original sentence.</p>
+                    </div>
+                    
+                    <div style="display: flex; gap: 4px; margin-bottom: 8px;">
+                        <button onclick="runLabDemo('change')" style="background: var(--secondary); color: white; border: none; padding: 4px 8px; border-radius: 4px; font-size: 0.7rem; cursor: pointer;">Run Demo</button>
+                        <button onclick="resetLabDemo('change')" style="background: #6B7280; color: white; border: none; padding: 4px 8px; border-radius: 4px; font-size: 0.7rem; cursor: pointer;">Reset</button>
+                    </div>
+                    
+                    <a href="https://www.w3schools.com/js/tryit.asp?filename=tryjs_dom_innerhtml" target="_blank" rel="noopener noreferrer" style="display: block; background: var(--accent); color: white; text-align: center; padding: 4px 8px; border-radius: 4px; text-decoration: none; font-size: 0.7rem; margin-top: auto;">Try in W3Schools</a>
+                </div>
+
+                <div class="card" style="padding: 16px; display: flex; flex-direction: column; min-height: 500px;">
+                    <h3 style="font-size: 0.9rem; margin-bottom: 8px;">E) Random Fact</h3>
+                    <p style="font-size: 0.8rem; margin-bottom: 12px;"><strong>Goal:</strong> Pick an item from an array with Math.floor(Math.random()*arr.length).</p>
+                    
+                    <div style="background: #1E293B; color: #E2E8F0; padding: 8px; border-radius: 4px; font-family: monospace; font-size: 0.65rem; margin-bottom: 6px; position: relative; cursor: pointer;" onclick="copyCode(this)">
+&lt;button id="fact-btn"&gt;Random Fact&lt;/button&gt;<br>
+&lt;p id="fact-text"&gt;Click for a fact!&lt;/p&gt;
+                        <span style="position: absolute; top: 4px; right: 8px; background: var(--primary); color: white; padding: 2px 6px; border-radius: 3px; font-size: 0.6rem;">Copy</span>
+                    </div>
+                    
+                    <div style="background: #1E293B; color: #E2E8F0; padding: 8px; border-radius: 4px; font-family: monospace; font-size: 0.65rem; margin-bottom: 12px; position: relative; cursor: pointer; flex-grow: 1;" onclick="copyCode(this)">
+const facts = [<br>
+&nbsp;&nbsp;"Cats sleep 16 hours a day",<br>
+&nbsp;&nbsp;"Honey never spoils",<br>
+&nbsp;&nbsp;"Octopuses have 3 hearts"<br>
+];<br><br>
+document.getElementById('fact-btn').onclick = () =&gt; {<br>
+&nbsp;&nbsp;const random = Math.floor(Math.random() * facts.length);<br>
+&nbsp;&nbsp;document.getElementById('fact-text').textContent = facts[random];<br>
+};
+                        <span style="position: absolute; top: 4px; right: 8px; background: var(--primary); color: white; padding: 2px 6px; border-radius: 3px; font-size: 0.6rem;">Copy</span>
+                    </div>
+                    
+                    <div style="text-align: center; margin-bottom: 8px;">
+                        <button id="lab-fact-btn" class="btn btn-primary" style="font-size: 0.7rem; padding: 4px 8px; margin-bottom: 4px;">Random Fact</button>
+                        <p id="lab-fact-text" style="font-size: 0.8rem; margin: 0; min-height: 32px;">Click for a fact!</p>
+                    </div>
+                    
+                    <div style="display: flex; gap: 4px; margin-bottom: 8px;">
+                        <button onclick="runLabDemo('fact')" style="background: var(--secondary); color: white; border: none; padding: 4px 8px; border-radius: 4px; font-size: 0.7rem; cursor: pointer;">Run Demo</button>
+                        <button onclick="resetLabDemo('fact')" style="background: #6B7280; color: white; border: none; padding: 4px 8px; border-radius: 4px; font-size: 0.7rem; cursor: pointer;">Reset</button>
+                    </div>
+                    
+                    <a href="https://www.w3schools.com/js/tryit.asp?filename=tryjs_array_random" target="_blank" rel="noopener noreferrer" style="display: block; background: var(--accent); color: white; text-align: center; padding: 4px 8px; border-radius: 4px; text-decoration: none; font-size: 0.7rem; margin-top: auto;">Try in W3Schools</a>
+                </div>
+
+                <div class="card" style="padding: 16px; display: flex; flex-direction: column; min-height: 500px;">
+                    <h3 style="font-size: 0.9rem; margin-bottom: 8px;">F) Traffic Light</h3>
+                    <p style="font-size: 0.8rem; margin-bottom: 12px;"><strong>Goal:</strong> Cycle red → yellow → green; reset to red.</p>
+                    
+                    <div style="background: #1E293B; color: #E2E8F0; padding: 8px; border-radius: 4px; font-family: monospace; font-size: 0.65rem; margin-bottom: 6px; position: relative; cursor: pointer;" onclick="copyCode(this)">
+&lt;button id="light-btn"&gt;Next Light&lt;/button&gt;<br>
+&lt;div id="light"&gt;🔴&lt;/div&gt;
+                        <span style="position: absolute; top: 4px; right: 8px; background: var(--primary); color: white; padding: 2px 6px; border-radius: 3px; font-size: 0.6rem;">Copy</span>
+                    </div>
+                    
+                    <div style="background: #1E293B; color: #E2E8F0; padding: 8px; border-radius: 4px; font-family: monospace; font-size: 0.65rem; margin-bottom: 12px; position: relative; cursor: pointer; flex-grow: 1;" onclick="copyCode(this)">
+const colors = ["🔴", "🟡", "🟢"];<br>
+let current = 0;<br><br>
+document.getElementById('light-btn').onclick = () =&gt; {<br>
+&nbsp;&nbsp;current = (current + 1) % colors.length;<br>
+&nbsp;&nbsp;document.getElementById('light').textContent = colors[current];<br>
+};
+                        <span style="position: absolute; top: 4px; right: 8px; background: var(--primary); color: white; padding: 2px 6px; border-radius: 3px; font-size: 0.6rem;">Copy</span>
+                    </div>
+                    
+                    <div style="text-align: center; margin-bottom: 8px;">
+                        <button id="lab-light-btn" class="btn btn-primary" style="font-size: 0.7rem; padding: 4px 8px; margin-bottom: 4px;">Next Light</button>
+                        <div id="lab-light" style="font-size: 2rem; margin: 4px 0;">🔴</div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 4px; margin-bottom: 8px;">
+                        <button onclick="runLabDemo('light')" style="background: var(--secondary); color: white; border: none; padding: 4px 8px; border-radius: 4px; font-size: 0.7rem; cursor: pointer;">Run Demo</button>
+                        <button onclick="resetLabDemo('light')" style="background: #6B7280; color: white; border: none; padding: 4px 8px; border-radius: 4px; font-size: 0.7rem; cursor: pointer;">Reset</button>
+                    </div>
+                    
+                    <a href="https://www.w3schools.com/js/tryit.asp?filename=tryjs_array" target="_blank" rel="noopener noreferrer" style="display: block; background: var(--accent); color: white; text-align: center; padding: 4px 8px; border-radius: 4px; text-decoration: none; font-size: 0.7rem; margin-top: auto;">Try in W3Schools</a>
+                </div>
+            </div>
+
+            <div class="quick-check">
+                <h3>Quick Check: JavaScript Basics</h3>
+                <p>Test your JavaScript understanding</p>
+                <button class="quiz-button" onclick="showQuiz('javascript')">Take Quiz</button>
+                <div id="javascriptQuiz" class="quiz-results">
+                    <div style="margin-bottom: 16px;">
+                        <p><strong>Question 1:</strong> How do you listen for a button click?</p>
+                        <p><strong>Answer:</strong> Use button.onclick = function() { } or addEventListener('click', function).</p>
+                    </div>
+                    <div style="margin-bottom: 16px;">
+                        <p><strong>Question 2:</strong> How do you change text on a page?</p>
+                        <p><strong>Answer:</strong> Use element.textContent = "new text" to update the content.</p>
+                    </div>
+                    <div>
+                        <p><strong>Question 3:</strong> How do you pick a random item from an array?</p>
+                        <p><strong>Answer:</strong> Use Math.floor(Math.random() * array.length) to get a random index.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 64px; margin-bottom: 64px;">
+                <h2>Helpful Videos</h2>
+                <p>Watch and learn the basics step by step</p>
+            </div>
+
+            <div class="card-grid" style="grid-template-columns: repeat(4, 1fr);">
+                <div class="card">
+                    <div style="width: 100%; height: 160px; background: #E2E8F0; border-radius: 8px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; font-size: 2rem;">🎯</div>
+                    <h3>HTML, CSS, JavaScript Explained</h3>
+                    <p>Perfect 4-minute overview of all three web technologies! See how HTML structures content, CSS styles it, and JavaScript makes it interactive.</p>
+                    <a href="https://youtu.be/gT0Lh1eYk78" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; margin-top: 16px; text-align: center;">🎬 Watch Video</a>
+                </div>
+                <div class="card">
+                    <div style="width: 100%; height: 160px; background: #E2E8F0; border-radius: 8px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; font-size: 2rem;">🏗️</div>
+                    <h3>HTML - Introduction - W3Schools.com</h3>
+                    <p>Quick and engaging overview of HTML fundamentals. Learn what HTML is, how it works, and see basic tags in action.</p>
+                    <a href="https://youtu.be/it1rTvBcfRg" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; margin-top: 16px; text-align: center;">🎬 Watch Video</a>
+                </div>
+                <div class="card">
+                    <div style="width: 100%; height: 160px; background: #E2E8F0; border-radius: 8px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; font-size: 2rem;">🎨</div>
+                    <h3>CSS - Introduction - W3Schools.com</h3>
+                    <p>Fast-paced introduction to CSS styling. Discover how to make websites beautiful with colors, layouts, and animations.</p>
+                    <a href="https://youtu.be/AGDDdsiZ0Ko" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; margin-top: 16px; text-align: center;">🎬 Watch Video</a>
+                </div>
+                <div class="card">
+                    <div style="width: 100%; height: 160px; background: #E2E8F0; border-radius: 8px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; font-size: 2rem;">⚡</div>
+                    <h3>JavaScript - Introduction - W3Schools.com</h3>
+                    <p>Lightning-fast JavaScript overview. Learn about variables, functions, and DOM manipulation to make websites interactive.</p>
+                    <a href="https://youtu.be/zofMnllkVfI" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; margin-top: 16px; text-align: center;">🎬 Watch Video</a>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 64px; margin-bottom: 64px;">
+                <h2>📚 Web Words Made Simple</h2>
+                <p>Quick definitions of important web development terms</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; max-width: 1000px; margin: 0 auto;">
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">HTML</h4>
+                    <p style="font-size: 0.9rem;">HyperText Markup Language - the foundation code that creates the structure and content of web pages using tags like headings, paragraphs, and links</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">CSS</h4>
+                    <p style="font-size: 0.9rem;">Cascading Style Sheets - the styling language that controls how web pages look, including colors, fonts, spacing, and layout arrangements</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">JavaScript</h4>
+                    <p style="font-size: 0.9rem;">The programming language that adds interactive behavior to websites, making buttons clickable and content change dynamically</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Tag</h4>
+                    <p style="font-size: 0.9rem;">HTML elements wrapped in angle brackets that define different parts of content, like &lt;h1&gt; for headings or &lt;p&gt; for paragraphs</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Attribute</h4>
+                    <p style="font-size: 0.9rem;">Additional information added inside HTML tags to provide extra details, like href for links or src for images</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Alt Text</h4>
+                    <p style="font-size: 0.9rem;">Alternative text that describes images for screen readers and users who can't see pictures, making websites accessible to everyone</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Selector</h4>
+                    <p style="font-size: 0.9rem;">CSS code that targets specific HTML elements to apply styling, like choosing all headings or elements with certain classes</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Contrast</h4>
+                    <p style="font-size: 0.9rem;">The visual difference between text and background colors that ensures content is readable for all users, including those with vision differences</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Element</h4>
+                    <p style="font-size: 0.9rem;">A complete HTML component made of opening tag, content, and closing tag that represents a specific part of a web page structure</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Accessibility Section -->
+        <section id="accessibility" class="page">
+            <div class="section-header">
+                <h1 tabindex="-1">Everyone Can Use It! ♿</h1>
+                <p>Good pages work with eyes, ears, mouse, or keyboard.</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 32px;">
+                <div class="card">
+                    <h3>Alt Text</h3>
+                    <p style="margin-bottom: 16px;">Describe images so everyone knows what they show.</p>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
+                        <div>
+                            <h4 style="color: #DC2626; font-size: 0.9rem; margin-bottom: 8px;">❌ Bad</h4>
+                            <div style="background: #1E293B; color: #E2E8F0; padding: 8px; border-radius: 4px; font-family: monospace; font-size: 0.7rem;">
+&lt;img src="cat.jpg" alt=""&gt;
+                            </div>
+                        </div>
+                        <div>
+                            <h4 style="color: #059669; font-size: 0.9rem; margin-bottom: 8px;">✅ Good</h4>
+                            <div style="background: #1E293B; color: #E2E8F0; padding: 8px; border-radius: 4px; font-family: monospace; font-size: 0.7rem;">
+&lt;img src="cat.jpg" alt="Orange tabby cat sleeping on a blue cushion"&gt;
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="https://www.w3schools.com/tags/att_img_alt.asp" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="font-size: 0.8rem; padding: 8px 16px; width: 100%; text-align: center;">Try It</a>
+                </div>
+
+                <div class="card">
+                    <h3>Headings Order</h3>
+                    <p style="margin-bottom: 16px;">Use H1 → H2 → H3 in order, like a book outline.</p>
+                    
+                    <div style="background: #F0F9FF; padding: 12px; border-radius: 4px; margin-bottom: 16px; border-left: 4px solid var(--primary);">
+                        <div style="font-size: 1.2rem; font-weight: 600; margin-bottom: 4px;">H1: Main Page Title</div>
+                        <div style="font-size: 1rem; font-weight: 600; margin-left: 16px; margin-bottom: 4px;">H2: Section Title</div>
+                        <div style="font-size: 0.9rem; font-weight: 600; margin-left: 32px;">H3: Sub-section</div>
+                    </div>
+                    
+                    <a href="https://www.w3schools.com/html/html_headings.asp" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="font-size: 0.8rem; padding: 8px 16px; width: 100%; text-align: center;">Try It</a>
+                </div>
+
+                <div class="card">
+                    <h3>Color Contrast</h3>
+                    <p style="margin-bottom: 16px;">Make sure text is easy to read against backgrounds.</p>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
+                        <div>
+                            <h4 style="color: #DC2626; font-size: 0.9rem; margin-bottom: 8px;">❌ Poor</h4>
+                            <div style="background: #E5E7EB; color: #9CA3AF; padding: 12px; border-radius: 4px; text-align: center; font-size: 0.8rem;">
+                                Hard to read
+                            </div>
+                        </div>
+                        <div>
+                            <h4 style="color: #059669; font-size: 0.9rem; margin-bottom: 8px;">✅ Good</h4>
+                            <div style="background: #1E293B; color: #E2E8F0; padding: 12px; border-radius: 4px; text-align: center; font-size: 0.8rem;">
+                                Easy to read
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="https://www.w3schools.com/css/css_colors.asp" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="font-size: 0.8rem; padding: 8px 16px; width: 100%; text-align: center;">Try It</a>
+                </div>
+
+                <div class="card">
+                    <h3>Keyboard-Only Navigation</h3>
+                    <p style="margin-bottom: 16px;">Some people can't use a mouse. Tab/Shift+Tab moves around, Enter activates.</p>
+                    
+                    <div style="background: #F0F9FF; padding: 12px; border-radius: 4px; margin-bottom: 16px;">
+                        <div style="font-size: 0.8rem; margin-bottom: 4px;"><strong>Tab:</strong> Next item</div>
+                        <div style="font-size: 0.8rem; margin-bottom: 4px;"><strong>Shift+Tab:</strong> Previous item</div>
+                        <div style="font-size: 0.8rem; margin-bottom: 4px;"><strong>Enter:</strong> Click button/link</div>
+                        <div style="font-size: 0.8rem;"><strong>Focus:</strong> Blue outline shows where you are</div>
+                    </div>
+                    
+                    <a href="https://www.w3schools.com/css/css_outline.asp" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="font-size: 0.8rem; padding: 8px 16px; width: 100%; text-align: center;">Try It</a>
+                </div>
+            </div>
+
+            <div style="display: flex; justify-content: center; margin-bottom: 32px;">
+                <div class="card" style="max-width: 400px;">
+                    <h3>Forms Need Labels</h3>
+                    <p style="margin-bottom: 16px;">Every input needs a label. Placeholder text disappears!</p>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 16px;">
+                        <div>
+                            <h4 style="color: #DC2626; font-size: 0.9rem; margin-bottom: 8px;">❌ Bad (placeholder only)</h4>
+                            <div style="background: #1E293B; color: #E2E8F0; padding: 8px; border-radius: 4px; font-family: monospace; font-size: 0.7rem;">
+&lt;input placeholder="Your name"&gt;
+                            </div>
+                        </div>
+                        <div>
+                            <h4 style="color: #059669; font-size: 0.9rem; margin-bottom: 8px;">✅ Good (label + input)</h4>
+                            <div style="background: #1E293B; color: #E2E8F0; padding: 8px; border-radius: 4px; font-family: monospace; font-size: 0.7rem;">
+&lt;label for="name"&gt;Your Name&lt;/label&gt;<br>
+&lt;input id="name" type="text"&gt;
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="https://www.w3schools.com/tags/tag_label.asp" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="font-size: 0.8rem; padding: 8px 16px; width: 100%; text-align: center;">Try It</a>
+                </div>
+            </div>
+
+            <h2>Keyboard Mini-Demo</h2>
+            <div style="background: var(--bg-panel); padding: 24px; border-radius: var(--radius); margin-bottom: 32px; text-align: center;">
+                <p style="margin-bottom: 16px;">Try using Tab to move between these items, then Enter to activate:</p>
+                <div style="display: flex; gap: 16px; justify-content: center; align-items: center; flex-wrap: wrap;">
+                    <button class="btn btn-primary" style="font-size: 0.9rem;">First Button</button>
+                    <button class="btn btn-secondary" style="font-size: 0.9rem;">Second Button</button>
+                    <a href="https://www.w3schools.com/accessibility/" target="_blank" rel="noopener noreferrer" class="btn" style="background: var(--accent); color: white; font-size: 0.9rem;">Learn More</a>
+                </div>
+                <p style="margin-top: 16px; font-size: 0.9rem; color: var(--text-slate);">Notice the blue focus outline as you tab through!</p>
+            </div>
+
+            <div class="quick-check">
+                <h3>Quick Check: Accessibility</h3>
+                <p>Test your accessibility knowledge</p>
+                <button class="quiz-button" onclick="showQuiz('accessibility')">Take Quiz</button>
+                <div id="accessibilityQuiz" class="quiz-results">
+                    <div style="margin-bottom: 16px;">
+                        <p><strong>Question 1:</strong> Why are labels important for form inputs?</p>
+                        <p><strong>Answer:</strong> They provide accessible names for screen readers and improve usability.</p>
+                    </div>
+                    <div style="margin-bottom: 16px;">
+                        <p><strong>Question 2:</strong> What is the minimum color contrast ratio for normal text?</p>
+                        <p><strong>Answer:</strong> 4.5:1 for WCAG AA compliance.</p>
+                    </div>
+                    <div>
+                        <p><strong>Question 3:</strong> What does ARIA stand for?</p>
+                        <p><strong>Answer:</strong> Accessible Rich Internet Applications - attributes that enhance accessibility.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 64px; margin-bottom: 64px;">
+                <h2>Helpful Videos</h2>
+                <p>Watch and learn the basics step by step</p>
+            </div>
+
+            <div class="card-grid" style="grid-template-columns: repeat(4, 1fr);">
+                <div class="card">
+                    <div style="width: 100%; height: 160px; background: #E2E8F0; border-radius: 8px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; font-size: 2rem;">🎯</div>
+                    <h3>HTML, CSS, JavaScript Explained</h3>
+                    <p>Perfect 4-minute overview of all three web technologies! See how HTML structures content, CSS styles it, and JavaScript makes it interactive.</p>
+                    <a href="https://youtu.be/gT0Lh1eYk78" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; margin-top: 16px; text-align: center;">🎬 Watch Video</a>
+                </div>
+                <div class="card">
+                    <div style="width: 100%; height: 160px; background: #E2E8F0; border-radius: 8px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; font-size: 2rem;">🏗️</div>
+                    <h3>HTML - Introduction - W3Schools.com</h3>
+                    <p>Quick and engaging overview of HTML fundamentals. Learn what HTML is, how it works, and see basic tags in action.</p>
+                    <a href="https://youtu.be/it1rTvBcfRg" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; margin-top: 16px; text-align: center;">🎬 Watch Video</a>
+                </div>
+                <div class="card">
+                    <div style="width: 100%; height: 160px; background: #E2E8F0; border-radius: 8px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; font-size: 2rem;">🎨</div>
+                    <h3>CSS - Introduction - W3Schools.com</h3>
+                    <p>Fast-paced introduction to CSS styling. Discover how to make websites beautiful with colors, layouts, and animations.</p>
+                    <a href="https://youtu.be/AGDDdsiZ0Ko" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; margin-top: 16px; text-align: center;">🎬 Watch Video</a>
+                </div>
+                <div class="card">
+                    <div style="width: 100%; height: 160px; background: #E2E8F0; border-radius: 8px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; font-size: 2rem;">⚡</div>
+                    <h3>JavaScript - Introduction - W3Schools.com</h3>
+                    <p>Lightning-fast JavaScript overview. Learn about variables, functions, and DOM manipulation to make websites interactive.</p>
+                    <a href="https://youtu.be/zofMnllkVfI" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; margin-top: 16px; text-align: center;">🎬 Watch Video</a>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 64px; margin-bottom: 64px;">
+                <h2>📚 Web Words Made Simple</h2>
+                <p>Quick definitions of important web development terms</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; max-width: 1000px; margin: 0 auto;">
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">HTML</h4>
+                    <p style="font-size: 0.9rem;">HyperText Markup Language - the foundation code that creates the structure and content of web pages using tags like headings, paragraphs, and links</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">CSS</h4>
+                    <p style="font-size: 0.9rem;">Cascading Style Sheets - the styling language that controls how web pages look, including colors, fonts, spacing, and layout arrangements</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">JavaScript</h4>
+                    <p style="font-size: 0.9rem;">The programming language that adds interactive behavior to websites, making buttons clickable and content change dynamically</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Tag</h4>
+                    <p style="font-size: 0.9rem;">HTML elements wrapped in angle brackets that define different parts of content, like &lt;h1&gt; for headings or &lt;p&gt; for paragraphs</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Attribute</h4>
+                    <p style="font-size: 0.9rem;">Additional information added inside HTML tags to provide extra details, like href for links or src for images</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Alt Text</h4>
+                    <p style="font-size: 0.9rem;">Alternative text that describes images for screen readers and users who can't see pictures, making websites accessible to everyone</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Selector</h4>
+                    <p style="font-size: 0.9rem;">CSS code that targets specific HTML elements to apply styling, like choosing all headings or elements with certain classes</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Contrast</h4>
+                    <p style="font-size: 0.9rem;">The visual difference between text and background colors that ensures content is readable for all users, including those with vision differences</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Element</h4>
+                    <p style="font-size: 0.9rem;">A complete HTML component made of opening tag, content, and closing tag that represents a specific part of a web page structure</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Labs Section -->
+        <section id="labs" class="page">
+            <div class="section-header">
+                <h1 tabindex="-1">Play & Labs 🎮</h1>
+                <p>Quick missions to practice HTML, CSS, and JS. Read the goals, click a TryIt button, build, and reflect.</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px;">
+                <div class="card" style="display: flex; flex-direction: column; min-height: 400px;">
+                    <h3>Lab A — HTML Trading Card</h3>
+                    <p style="margin-bottom: 16px;"><strong>Goal:</strong> Create a trading card with proper HTML structure.</p>
+                    
+                    <div style="background: #F0F9FF; padding: 12px; border-radius: 4px; margin-bottom: 16px; font-size: 0.9rem;">
+                        <strong>Requirements:</strong><br>
+                        • One &lt;h2&gt; for the card title<br>
+                        • One &lt;img&gt; with descriptive alt text<br>
+                        • One &lt;ul&gt; with 3 interesting facts<br>
+                        • One safe external link
+                    </div>
+                    
+                    <div style="flex-grow: 1; margin-bottom: 16px;">
+                        <label for="lab-a-reflection" style="display: block; font-weight: 600; margin-bottom: 8px;">Reflection:</label>
+                        <textarea id="lab-a-reflection" placeholder="What did you learn about HTML structure?" style="width: 100%; height: 80px; padding: 8px; border: 1px solid #D1D5DB; border-radius: 4px; font-family: inherit; resize: vertical;"></textarea>
+                    </div>
+                    
+                    <div style="margin-bottom: 16px;">
+                        <label for="lab-a-link" style="display: block; font-weight: 600; margin-bottom: 8px;">Optional - Share your work:</label>
+                        <input type="url" id="lab-a-link" placeholder="https://codepen.io/your-pen" style="width: 100%; padding: 8px; border: 1px solid #D1D5DB; border-radius: 4px;">
+                    </div>
+                    
+                    <a href="https://www.w3schools.com/html/tryit.asp?filename=tryhtml_basic" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="text-align: center;">TryIt (HTML)</a>
+                </div>
+
+                <div class="card" style="display: flex; flex-direction: column; min-height: 400px;">
+                    <h3>Lab B — CSS Glow-Up</h3>
+                    <p style="margin-bottom: 16px;"><strong>Goal:</strong> Style a basic card to look professional and readable.</p>
+                    
+                    <div style="background: #F0F9FF; padding: 12px; border-radius: 4px; margin-bottom: 16px; font-size: 0.9rem;">
+                        <strong>Requirements:</strong><br>
+                        • Add .card class with padding, border, background<br>
+                        • Set fonts and colors using hex codes<br>
+                        • Ensure strong contrast (≥4.5:1 ratio)<br>
+                        • Make it look polished and professional
+                    </div>
+                    
+                    <div style="flex-grow: 1; margin-bottom: 16px;">
+                        <label for="lab-b-reflection" style="display: block; font-weight: 600; margin-bottom: 8px;">Reflection:</label>
+                        <textarea id="lab-b-reflection" placeholder="How did CSS change the appearance?" style="width: 100%; height: 80px; padding: 8px; border: 1px solid #D1D5DB; border-radius: 4px; font-family: inherit; resize: vertical;"></textarea>
+                    </div>
+                    
+                    <div style="display: flex; gap: 8px;">
+                        <a href="https://www.w3schools.com/css/tryit.asp?filename=trycss_default" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="flex: 1; text-align: center;">TryIt (CSS)</a>
+                        <a href="https://htmlcolorcodes.com/color-picker/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="flex: 1; text-align: center;">Color Picker</a>
+                    </div>
+                </div>
+
+                <div class="card" style="display: flex; flex-direction: column; min-height: 400px;">
+                    <h3>Lab C — JS Click Counter</h3>
+                    <p style="margin-bottom: 16px;"><strong>Goal:</strong> Create a working click counter with proper event handling.</p>
+                    
+                    <div style="background: #F0F9FF; padding: 12px; border-radius: 4px; margin-bottom: 16px; font-size: 0.9rem;">
+                        <strong>Requirements:</strong><br>
+                        • Button that adds 1 to a counter<br>
+                        • Use addEventListener('click', function)<br>
+                        • Update display without page reload<br>
+                        • Start counter at 0
+                    </div>
+                    
+                    <div style="flex-grow: 1; margin-bottom: 16px;">
+                        <label for="lab-c-reflection" style="display: block; font-weight: 600; margin-bottom: 8px;">Reflection:</label>
+                        <textarea id="lab-c-reflection" placeholder="What surprised you about JavaScript events?" style="width: 100%; height: 80px; padding: 8px; border: 1px solid #D1D5DB; border-radius: 4px; font-family: inherit; resize: vertical;"></textarea>
+                    </div>
+                    
+                    <a href="https://www.w3schools.com/js/tryit.asp?filename=tryjs_events_onclick" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="text-align: center;">TryIt (JS)</a>
+                </div>
+
+                <div class="card" style="display: flex; flex-direction: column; min-height: 400px;">
+                    <h3>Lab D — Color Contrast Fix</h3>
+                    <p style="margin-bottom: 16px;"><strong>Goal:</strong> Fix poor contrast to meet accessibility standards.</p>
+                    
+                    <div style="background: #F0F9FF; padding: 12px; border-radius: 4px; margin-bottom: 16px; font-size: 0.9rem;">
+                        <strong>Requirements:</strong><br>
+                        • Achieve ≥4.5:1 contrast ratio<br>
+                        • Restyle 2 headings + 1 paragraph<br>
+                        • Test with contrast checker<br>
+                        • Keep design attractive
+                    </div>
+                    
+                    <div style="flex-grow: 1; margin-bottom: 16px;">
+                        <label for="lab-d-reflection" style="display: block; font-weight: 600; margin-bottom: 8px;">Reflection:</label>
+                        <textarea id="lab-d-reflection" placeholder="Why is contrast important for accessibility?" style="width: 100%; height: 80px; padding: 8px; border: 1px solid #D1D5DB; border-radius: 4px; font-family: inherit; resize: vertical;"></textarea>
+                    </div>
+                    
+                    <div style="display: flex; gap: 8px;">
+                        <a href="https://www.w3schools.com/css/tryit.asp?filename=trycss_colors" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="flex: 1; text-align: center;">TryIt</a>
+                        <a href="https://webaim.org/resources/contrastchecker/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="flex: 1; text-align: center;">Contrast Checker</a>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: var(--bg-panel); padding: 24px; border-radius: var(--radius); margin-bottom: 32px; text-align: center;">
+                <h3 style="margin-bottom: 16px;">Mark labs done:</h3>
+                <div style="display: flex; gap: 24px; justify-content: center; align-items: center; flex-wrap: wrap; margin-bottom: 16px;">
+                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                        <input type="checkbox" id="lab-a-done" onchange="updateLabProgress()" style="transform: scale(1.2);">
+                        <span>☐ A</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                        <input type="checkbox" id="lab-b-done" onchange="updateLabProgress()" style="transform: scale(1.2);">
+                        <span>☐ B</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                        <input type="checkbox" id="lab-c-done" onchange="updateLabProgress()" style="transform: scale(1.2);">
+                        <span>☐ C</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                        <input type="checkbox" id="lab-d-done" onchange="updateLabProgress()" style="transform: scale(1.2);">
+                        <span>☐ D</span>
+                    </label>
+                </div>
+                <div id="lab-completion-message" style="display: none; color: var(--secondary); font-weight: 600; font-size: 1.1rem;">
+                    🎉 Great work! You've completed all the labs!
+                </div>
+            </div>
+
+            <div class="quick-check">
+                <h3>Quick Check: Practical Skills</h3>
+                <p>Test your hands-on development knowledge</p>
+                <button class="quiz-button" onclick="showQuiz('labs')">Take Quiz</button>
+                <div id="labsQuiz" class="quiz-results">
+                    <p><strong>Question 1:</strong> What's the best way to test responsive design?</p>
+                    <p><strong>Answer:</strong> Use browser dev tools device simulation and test on real devices.</p>
+                    <p><strong>Question 2:</strong> How do you debug JavaScript errors?</p>
+                    <p><strong>Answer:</strong> Use browser console, debugger statements, and dev tools debugging features.</p>
+                    <p><strong>Question 3:</strong> What makes a website perform well?</p>
+                    <p><strong>Answer:</strong> Optimized images, minified code, efficient CSS/JS, and fast server response.</p>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 64px; margin-bottom: 64px;">
+                <h2>Helpful Videos</h2>
+                <p>Watch and learn the basics step by step</p>
+            </div>
+
+            <div class="card-grid" style="grid-template-columns: repeat(4, 1fr);">
+                <div class="card">
+                    <div style="width: 100%; height: 160px; background: #E2E8F0; border-radius: 8px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; font-size: 2rem;">🎯</div>
+                    <h3>HTML, CSS, JavaScript Explained</h3>
+                    <p>Perfect 4-minute overview of all three web technologies! See how HTML structures content, CSS styles it, and JavaScript makes it interactive.</p>
+                    <a href="https://youtu.be/gT0Lh1eYk78" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; margin-top: 16px; text-align: center;">🎬 Watch Video</a>
+                </div>
+                <div class="card">
+                    <div style="width: 100%; height: 160px; background: #E2E8F0; border-radius: 8px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; font-size: 2rem;">🏗️</div>
+                    <h3>HTML - Introduction - W3Schools.com</h3>
+                    <p>Quick and engaging overview of HTML fundamentals. Learn what HTML is, how it works, and see basic tags in action.</p>
+                    <a href="https://youtu.be/it1rTvBcfRg" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; margin-top: 16px; text-align: center;">🎬 Watch Video</a>
+                </div>
+                <div class="card">
+                    <div style="width: 100%; height: 160px; background: #E2E8F0; border-radius: 8px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; font-size: 2rem;">🎨</div>
+                    <h3>CSS - Introduction - W3Schools.com</h3>
+                    <p>Fast-paced introduction to CSS styling. Discover how to make websites beautiful with colors, layouts, and animations.</p>
+                    <a href="https://youtu.be/AGDDdsiZ0Ko" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; margin-top: 16px; text-align: center;">🎬 Watch Video</a>
+                </div>
+                <div class="card">
+                    <div style="width: 100%; height: 160px; background: #E2E8F0; border-radius: 8px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; font-size: 2rem;">⚡</div>
+                    <h3>JavaScript - Introduction - W3Schools.com</h3>
+                    <p>Lightning-fast JavaScript overview. Learn about variables, functions, and DOM manipulation to make websites interactive.</p>
+                    <a href="https://youtu.be/zofMnllkVfI" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; margin-top: 16px; text-align: center;">🎬 Watch Video</a>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 64px; margin-bottom: 64px;">
+                <h2>📚 Web Words Made Simple</h2>
+                <p>Quick definitions of important web development terms</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; max-width: 1000px; margin: 0 auto;">
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">HTML</h4>
+                    <p style="font-size: 0.9rem;">HyperText Markup Language - the foundation code that creates the structure and content of web pages using tags like headings, paragraphs, and links</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">CSS</h4>
+                    <p style="font-size: 0.9rem;">Cascading Style Sheets - the styling language that controls how web pages look, including colors, fonts, spacing, and layout arrangements</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">JavaScript</h4>
+                    <p style="font-size: 0.9rem;">The programming language that adds interactive behavior to websites, making buttons clickable and content change dynamically</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Tag</h4>
+                    <p style="font-size: 0.9rem;">HTML elements wrapped in angle brackets that define different parts of content, like &lt;h1&gt; for headings or &lt;p&gt; for paragraphs</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Attribute</h4>
+                    <p style="font-size: 0.9rem;">Additional information added inside HTML tags to provide extra details, like href for links or src for images</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Alt Text</h4>
+                    <p style="font-size: 0.9rem;">Alternative text that describes images for screen readers and users who can't see pictures, making websites accessible to everyone</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Selector</h4>
+                    <p style="font-size: 0.9rem;">CSS code that targets specific HTML elements to apply styling, like choosing all headings or elements with certain classes</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Contrast</h4>
+                    <p style="font-size: 0.9rem;">The visual difference between text and background colors that ensures content is readable for all users, including those with vision differences</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Element</h4>
+                    <p style="font-size: 0.9rem;">A complete HTML component made of opening tag, content, and closing tag that represents a specific part of a web page structure</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Build Section -->
+        <section id="build" class="page">
+            <div class="section-header">
+                <h1 tabindex="-1">Build Your Personal Site v1 🏗️</h1>
+                <p>Make a simple site with three pages: Home, Projects, About.</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 48px;">
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 16px;">📝</div>
+                    <h3>Plan (3 min)</h3>
+                    <p>Write titles + one sentence for each page.</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 16px;">🏗️</div>
+                    <h3>Build (15–25 min)</h3>
+                    <p>Create pages; use heading order; add a few images with alt.</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 16px;">🚀</div>
+                    <h3>Publish (2–3 min)</h3>
+                    <p>Click Publish; pick simple address; open the public link to test.</p>
+                </div>
+            </div>
+
+            <h2>Copy Blocks</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-bottom: 48px;">
+                <div class="card">
+                    <h3>About Page Bullets</h3>
+                    <div style="background: #1E293B; color: #E2E8F0; padding: 12px; border-radius: 4px; font-family: monospace; font-size: 0.8rem; margin: 16px 0; position: relative; cursor: pointer;" onclick="copyCode(this)">
+• I enjoy [hobby/interest]<br>
+• I'm learning [skill/subject]<br>
+• My goal is [future plan]
+                        <span style="position: absolute; top: 4px; right: 8px; background: var(--primary); color: white; padding: 2px 6px; border-radius: 3px; font-size: 0.6rem;">Copy</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Image Alt Templates</h3>
+                    <div style="background: #1E293B; color: #E2E8F0; padding: 12px; border-radius: 4px; font-family: monospace; font-size: 0.8rem; margin: 16px 0; position: relative; cursor: pointer;" onclick="copyCode(this)">
+alt="[Person] [doing what] [where]"<br>
+alt="Screenshot of [project name] showing [main feature]"
+                        <span style="position: absolute; top: 4px; right: 8px; background: var(--primary); color: white; padding: 2px 6px; border-radius: 3px; font-size: 0.6rem;">Copy</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Project Blurb Starter</h3>
+                    <div style="background: #1E293B; color: #E2E8F0; padding: 12px; border-radius: 4px; font-family: monospace; font-size: 0.8rem; margin: 16px 0; position: relative; cursor: pointer;" onclick="copyCode(this)">
+I built [project name] using [tech]. It [what it does]. The challenge was [problem solved].
+                        <span style="position: absolute; top: 4px; right: 8px; background: var(--primary); color: white; padding: 2px 6px; border-radius: 3px; font-size: 0.6rem;">Copy</span>
+                    </div>
+                </div>
+            </div>
+
+            <h2>Publishing Mini-Guide</h2>
+            <div style="background: var(--bg-panel); padding: 24px; border-radius: var(--radius); margin-bottom: 32px;">
+                <ol style="margin-left: 24px; line-height: 1.8;">
+                    <li>Click the "Publish website" button in Canva</li>
+                    <li>Choose a simple, memorable address</li>
+                    <li>Click "Publish" to make it live</li>
+                    <li>Copy the public link and test it</li>
+                    <li>Share with friends and family!</li>
+                </ol>
+                <div style="background: #FEF3C7; padding: 12px; border-radius: 4px; margin-top: 16px; border-left: 4px solid var(--accent);">
+                    <strong>💡 Tip:</strong> Right-click links to test them in a new tab without losing your work.
+                </div>
+            </div>
+
+            <h2>Rubric (Compact)</h2>
+            <div style="background: var(--bg-panel); padding: 24px; border-radius: var(--radius); margin-bottom: 32px;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+                    <div style="text-align: center; padding: 16px;">
+                        <div style="font-size: 1.5rem; margin-bottom: 8px;">📋</div>
+                        <strong>Heading Order</strong><br>
+                        <span style="font-size: 0.9rem;">H1 → H2 → H3 sequence</span>
+                    </div>
+                    <div style="text-align: center; padding: 16px;">
+                        <div style="font-size: 1.5rem; margin-bottom: 8px;">🖼️</div>
+                        <strong>Alt Text</strong><br>
+                        <span style="font-size: 0.9rem;">Descriptive image descriptions</span>
+                    </div>
+                    <div style="text-align: center; padding: 16px;">
+                        <div style="font-size: 1.5rem; margin-bottom: 8px;">🎨</div>
+                        <strong>Consistent CSS</strong><br>
+                        <span style="font-size: 0.9rem;">Colors, fonts, spacing match</span>
+                    </div>
+                    <div style="text-align: center; padding: 16px;">
+                        <div style="font-size: 1.5rem; margin-bottom: 8px;">🌐</div>
+                        <strong>Published Site Works</strong><br>
+                        <span style="font-size: 0.9rem;">Public link loads properly</span>
+                    </div>
+                </div>
+            </div>
+
+            <details style="background: var(--bg-panel); padding: 24px; border-radius: var(--radius); margin-bottom: 32px;">
+                <summary style="cursor: pointer; font-weight: 600; font-size: 1.1rem; margin-bottom: 16px;">🔧 Troubleshooting</summary>
+                <div style="margin-top: 16px;">
+                    <h4 style="margin-bottom: 12px;">Common Issues & Fixes:</h4>
+                    <ul style="margin-left: 24px; line-height: 1.8;">
+                        <li><strong>Site not updating:</strong> Re-publish and refresh the browser</li>
+                        <li><strong>Images not showing:</strong> Check image paths and file names</li>
+                        <li><strong>Heading structure:</strong> Only one H1 per page, then H2, H3...</li>
+                        <li><strong>Links not working:</strong> Fix href attributes and test again</li>
+                        <li><strong>Mobile looks broken:</strong> Check CSS for responsive design</li>
+                    </ul>
+                </div>
+            </details>
+
+            <h2>Celebrate</h2>
+            <div style="background: var(--bg-panel); padding: 24px; border-radius: var(--radius); margin-bottom: 32px; text-align: center;">
+                <label style="display: flex; align-items: center; justify-content: center; gap: 12px; cursor: pointer; font-size: 1.1rem; margin-bottom: 16px;">
+                    <input type="checkbox" id="site-published" onchange="celebratePublication()" style="transform: scale(1.3);">
+                    <span>I published my site!</span>
+                </label>
+                
+                <div id="celebration-message" style="display: none; margin-top: 16px;">
+                    <div id="confetti-container" style="position: relative; height: 60px; overflow: hidden; margin-bottom: 16px;"></div>
+                    <p style="color: var(--secondary); font-weight: 600; font-size: 1.2rem; margin-bottom: 16px;">Nice work! 🎉</p>
+                    <a href="mailto:?subject=My Unit 4 Site&body=Hi! I just finished building my first website in Unit 4. Check out what I learned about HTML, CSS, and JavaScript!" 
+                       class="btn btn-primary" style="font-size: 0.9rem;">📧 Share Your Success</a>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 48px; padding: 32px; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; border-radius: var(--radius);">
+                <h2 style="color: white; margin-bottom: 16px;">🎉 Unit Complete!</h2>
+                <p style="font-size: 1.125rem; margin-bottom: 24px;">You now have the fundamental skills to build modern, accessible websites!</p>
+                <a href="#home" class="btn" style="background: white; color: var(--primary);" onclick="navigateToSection('home')">Start Over</a>
+            </div>
+
+            <div class="section-header" style="margin-top: 64px; margin-bottom: 64px;">
+                <h2>Helpful Videos</h2>
+                <p>Watch and learn the basics step by step</p>
+            </div>
+
+            <div class="card-grid" style="grid-template-columns: repeat(4, 1fr);">
+                <div class="card">
+                    <div style="width: 100%; height: 160px; background: #E2E8F0; border-radius: 8px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; font-size: 2rem;">🎯</div>
+                    <h3>HTML, CSS, JavaScript Explained</h3>
+                    <p>Perfect 4-minute overview of all three web technologies! See how HTML structures content, CSS styles it, and JavaScript makes it interactive.</p>
+                    <a href="https://youtu.be/gT0Lh1eYk78" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; margin-top: 16px; text-align: center;">🎬 Watch Video</a>
+                </div>
+                <div class="card">
+                    <div style="width: 100%; height: 160px; background: #E2E8F0; border-radius: 8px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; font-size: 2rem;">🏗️</div>
+                    <h3>HTML - Introduction - W3Schools.com</h3>
+                    <p>Quick and engaging overview of HTML fundamentals. Learn what HTML is, how it works, and see basic tags in action.</p>
+                    <a href="https://youtu.be/it1rTvBcfRg" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; margin-top: 16px; text-align: center;">🎬 Watch Video</a>
+                </div>
+                <div class="card">
+                    <div style="width: 100%; height: 160px; background: #E2E8F0; border-radius: 8px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; font-size: 2rem;">🎨</div>
+                    <h3>CSS - Introduction - W3Schools.com</h3>
+                    <p>Fast-paced introduction to CSS styling. Discover how to make websites beautiful with colors, layouts, and animations.</p>
+                    <a href="https://youtu.be/AGDDdsiZ0Ko" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; margin-top: 16px; text-align: center;">🎬 Watch Video</a>
+                </div>
+                <div class="card">
+                    <div style="width: 100%; height: 160px; background: #E2E8F0; border-radius: 8px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; font-size: 2rem;">⚡</div>
+                    <h3>JavaScript - Introduction - W3Schools.com</h3>
+                    <p>Lightning-fast JavaScript overview. Learn about variables, functions, and DOM manipulation to make websites interactive.</p>
+                    <a href="https://youtu.be/zofMnllkVfI" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; margin-top: 16px; text-align: center;">🎬 Watch Video</a>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 64px; margin-bottom: 64px;">
+                <h2>📚 Web Words Made Simple</h2>
+                <p>Quick definitions of important web development terms</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; max-width: 1000px; margin: 0 auto;">
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">HTML</h4>
+                    <p style="font-size: 0.9rem;">HyperText Markup Language - the foundation code that creates the structure and content of web pages using tags like headings, paragraphs, and links</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">CSS</h4>
+                    <p style="font-size: 0.9rem;">Cascading Style Sheets - the styling language that controls how web pages look, including colors, fonts, spacing, and layout arrangements</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">JavaScript</h4>
+                    <p style="font-size: 0.9rem;">The programming language that adds interactive behavior to websites, making buttons clickable and content change dynamically</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Tag</h4>
+                    <p style="font-size: 0.9rem;">HTML elements wrapped in angle brackets that define different parts of content, like &lt;h1&gt; for headings or &lt;p&gt; for paragraphs</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Attribute</h4>
+                    <p style="font-size: 0.9rem;">Additional information added inside HTML tags to provide extra details, like href for links or src for images</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Alt Text</h4>
+                    <p style="font-size: 0.9rem;">Alternative text that describes images for screen readers and users who can't see pictures, making websites accessible to everyone</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Selector</h4>
+                    <p style="font-size: 0.9rem;">CSS code that targets specific HTML elements to apply styling, like choosing all headings or elements with certain classes</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Contrast</h4>
+                    <p style="font-size: 0.9rem;">The visual difference between text and background colors that ensures content is readable for all users, including those with vision differences</p>
+                </div>
+                <div style="background: var(--bg-panel); padding: 16px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Element</h4>
+                    <p style="font-size: 0.9rem;">A complete HTML component made of opening tag, content, and closing tag that represents a specific part of a web page structure</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Progress tracking
+        const progressMap = {
+            'home': 0,
+            'html': 16,
+            'css': 33,
+            'javascript': 50,
+            'accessibility': 66,
+            'labs': 83,
+            'build': 100
+        };
+
+        // Section titles for announcements
+        const sectionTitles = {
+            'home': 'Home',
+            'html': 'HTML Basics',
+            'css': 'CSS Basics', 
+            'javascript': 'JavaScript Basics',
+            'accessibility': 'Web Accessibility',
+            'labs': 'Play & Labs',
+            'build': 'Build Your Site'
+        };
+
+        // Enhanced navigation functionality
+        function showPage(id) {
+            // Hide all pages and remove aria-current
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+                page.removeAttribute('aria-current');
+            });
+            
+            // Show target page and set aria-current
+            const targetPage = document.getElementById(id);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                targetPage.setAttribute('aria-current', 'page');
+            }
+            
+            // Update nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Find and activate the correct nav link
+            const targetLink = document.querySelector(`[href="#${id}"]`);
+            if (targetLink) {
+                targetLink.classList.add('active');
+            }
+            
+            // Update progress bar
+            const progress = progressMap[id] || 0;
+            document.getElementById('progressBar').style.width = progress + '%';
+            
+            // Focus the section H1
+            const heading = targetPage.querySelector('h1');
+            if (heading) {
+                heading.focus();
+            }
+            
+            // Announce to screen readers
+            const sectionTitle = sectionTitles[id] || id;
+            const announcer = document.getElementById('sr-announce');
+            if (announcer) {
+                announcer.textContent = sectionTitle + ' loaded';
+            }
+            
+            // Update document title
+            document.title = `${sectionTitle} — Unit 4 — Web Dev Basics`;
+            
+            // Smooth scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Legacy function for compatibility
+        function navigateToSection(sectionId) {
+            showPage(sectionId);
+        }
+
+        // Add click and keyboard event listeners to all navigation links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            // Click handler
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const href = this.getAttribute('href');
+                if (href && href.startsWith('#')) {
+                    const sectionId = href.substring(1);
+                    showPage(sectionId);
+                }
+            });
+            
+            // Keyboard handler
+            link.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    const href = this.getAttribute('href');
+                    if (href && href.startsWith('#')) {
+                        const sectionId = href.substring(1);
+                        showPage(sectionId);
+                    }
+                }
+            });
+        });
+
+        // Quiz answer keys per section
+        const quizAnswers = {
+            html: {
+                q1: 'bones',
+                q2: 'a', 
+                q3: 'describes'
+            },
+            css: {
+                q1: 'margin border padding content',
+                q2: '8px steps',
+                q3: '60 30 10'
+            },
+            javascript: {
+                q1: 'onclick addEventListener',
+                q2: 'textContent',
+                q3: 'Math.floor Math.random'
+            },
+            accessibility: {
+                q1: 'screen readers usability',
+                q2: '4.5:1',
+                q3: 'Accessible Rich Internet Applications'
+            },
+            labs: {
+                q1: 'browser dev tools real devices',
+                q2: 'console debugger dev tools',
+                q3: 'optimized images minified code'
+            }
+        };
+
+        // Quiz functionality with answer validation
+        function showQuiz(section) {
+            const quizDiv = document.getElementById(section + 'Quiz');
+            const isVisible = quizDiv.style.display === 'block';
+            
+            if (!isVisible) {
+                quizDiv.style.display = 'block';
+                // Announce to screen readers
+                const announcer = document.getElementById('sr-announce');
+                if (announcer) {
+                    announcer.textContent = `${section} quiz opened`;
+                }
+            } else {
+                quizDiv.style.display = 'none';
+                // Announce to screen readers
+                const announcer = document.getElementById('sr-announce');
+                if (announcer) {
+                    announcer.textContent = `${section} quiz closed`;
+                }
+            }
+        }
+
+        // Copy code functionality with keyboard support
+        function copyCode(element) {
+            const text = element.textContent.replace(/Copy$/, '').trim();
+            navigator.clipboard.writeText(text).then(() => {
+                const copyBtn = element.querySelector('span');
+                const originalText = copyBtn.textContent;
+                copyBtn.textContent = 'Copied!';
+                
+                // Announce to screen readers
+                const announcer = document.getElementById('sr-announce');
+                if (announcer) {
+                    announcer.textContent = 'Code copied to clipboard';
+                }
+                
+                setTimeout(() => {
+                    copyBtn.textContent = originalText;
+                }, 1000);
+            }).catch(() => {
+                // Fallback for browsers without clipboard API
+                const announcer = document.getElementById('sr-announce');
+                if (announcer) {
+                    announcer.textContent = 'Unable to copy code';
+                }
+            });
+        }
+
+        // Add keyboard support to copy code blocks
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('[onclick*="copyCode"]').forEach(element => {
+                element.setAttribute('tabindex', '0');
+                element.setAttribute('role', 'button');
+                element.setAttribute('aria-label', 'Copy code to clipboard');
+                
+                element.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        copyCode(this);
+                    }
+                });
+            });
+        });
+
+        // JavaScript lab functionality with enhanced accessibility
+        document.addEventListener('DOMContentLoaded', function() {
+            // Lab demo variables
+            let labCounterNum = 0;
+            let labLightCurrent = 0;
+            const labFacts = ["Cats sleep 16 hours a day", "Honey never spoils", "Octopuses have 3 hearts", "Bananas are berries", "A group of flamingos is called a flamboyance"];
+            const labColors = ["🔴", "🟡", "🟢"];
+
+            // Helper function to announce changes
+            function announceChange(message) {
+                const announcer = document.getElementById('sr-announce');
+                if (announcer) {
+                    announcer.textContent = message;
+                }
+            }
+
+            // Lab Counter
+            const labCounterBtn = document.getElementById('lab-counter-btn');
+            const labCount = document.getElementById('lab-count');
+            if (labCounterBtn && labCount) {
+                labCounterBtn.onclick = () => {
+                    labCounterNum++;
+                    labCount.textContent = labCounterNum;
+                    announceChange(`Counter is now ${labCounterNum}`);
+                };
+            }
+
+            // Lab Theme Toggle
+            const labThemeBtn = document.getElementById('lab-theme-btn');
+            const labThemeDemo = document.getElementById('lab-theme-demo');
+            if (labThemeBtn && labThemeDemo) {
+                labThemeBtn.onclick = () => {
+                    const isDark = labThemeDemo.style.background === 'rgb(26, 26, 26)' || labThemeDemo.style.background === '#1a1a1a';
+                    labThemeDemo.style.background = isDark ? 'white' : '#1a1a1a';
+                    labThemeDemo.style.color = isDark ? 'black' : 'white';
+                    announceChange(`Theme switched to ${isDark ? 'light' : 'dark'} mode`);
+                };
+            }
+
+            // Lab Change Text
+            const labChangeBtn = document.getElementById('lab-change-btn');
+            const labText = document.getElementById('lab-text');
+            if (labChangeBtn && labText) {
+                labChangeBtn.onclick = () => {
+                    const isOriginal = labText.textContent === 'This is the original sentence.';
+                    labText.textContent = isOriginal ? 'Now the text has changed!' : 'This is the original sentence.';
+                    announceChange(`Text changed to: ${labText.textContent}`);
+                };
+            }
+
+            // Lab Random Fact
+            const labFactBtn = document.getElementById('lab-fact-btn');
+            const labFactText = document.getElementById('lab-fact-text');
+            if (labFactBtn && labFactText) {
+                labFactBtn.onclick = () => {
+                    const random = Math.floor(Math.random() * labFacts.length);
+                    labFactText.textContent = labFacts[random];
+                    announceChange(`New fact: ${labFacts[random]}`);
+                };
+            }
+
+            // Lab Traffic Light
+            const labLightBtn = document.getElementById('lab-light-btn');
+            const labLight = document.getElementById('lab-light');
+            if (labLightBtn && labLight) {
+                labLightBtn.onclick = () => {
+                    labLightCurrent = (labLightCurrent + 1) % labColors.length;
+                    labLight.textContent = labColors[labLightCurrent];
+                    const colorNames = ['red', 'yellow', 'green'];
+                    announceChange(`Traffic light changed to ${colorNames[labLightCurrent]}`);
+                };
+            }
+
+            // Add keyboard support to all interactive elements with onclick
+            document.querySelectorAll('[onclick]').forEach(element => {
+                if (!element.tagName.match(/^(BUTTON|A)$/)) {
+                    element.setAttribute('tabindex', '0');
+                    element.setAttribute('role', 'button');
+                    
+                    element.addEventListener('keydown', function(e) {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            this.click();
+                        }
+                    });
+                }
+            });
+
+            // Ensure all buttons and links maintain their right-click functionality
+            document.querySelectorAll('a[target="_blank"]').forEach(link => {
+                link.addEventListener('contextmenu', function(e) {
+                    // Allow right-click context menu for external links
+                    e.stopPropagation();
+                });
+            });
+        });
+
+        // Lab demo functions with accessibility announcements
+        function runLabDemo(type) {
+            const demoMessages = {
+                'counter': 'Demo active! Click the Count button to see it work.',
+                'theme': 'Demo active! Click Toggle to switch between light and dark.',
+                'change': 'Demo active! Click Change to toggle the text.',
+                'fact': 'Demo active! Click New Fact to see random facts.',
+                'light': 'Demo active! Click Next to cycle through traffic light colors.'
+            };
+            
+            // Update aria-live regions for concept cards
+            const demoElements = {
+                'counter': 'js-demo-1',
+                'theme': 'js-demo-2', 
+                'change': 'js-demo-3',
+                'fact': 'js-demo-4',
+                'light': 'js-demo-1'
+            };
+            
+            const elementId = demoElements[type];
+            if (elementId) {
+                const element = document.getElementById(elementId);
+                if (element) {
+                    element.textContent = demoMessages[type];
+                }
+            }
+            
+            // Announce to screen readers
+            const announcer = document.getElementById('sr-announce');
+            if (announcer) {
+                announcer.textContent = `${type} demo started`;
+            }
+        }
+
+        function resetLabDemo(type) {
+            const resetActions = {
+                'counter': () => {
+                    document.getElementById('lab-count').textContent = '0';
+                    if (typeof labCounterNum !== 'undefined') labCounterNum = 0;
+                    const demo = document.getElementById('js-demo-1');
+                    if (demo) demo.textContent = 'Demo reset. Ready to try again!';
+                },
+                'theme': () => {
+                    const demo = document.getElementById('lab-theme-demo');
+                    if (demo) {
+                        demo.style.background = 'white';
+                        demo.style.color = 'black';
+                    }
+                    const demoMsg = document.getElementById('js-demo-2');
+                    if (demoMsg) demoMsg.textContent = 'Demo reset. Ready to try again!';
+                },
+                'change': () => {
+                    const text = document.getElementById('lab-text');
+                    if (text) text.textContent = 'This is the original sentence.';
+                    const demo = document.getElementById('js-demo-3');
+                    if (demo) demo.textContent = 'Demo reset. Ready to try again!';
+                },
+                'fact': () => {
+                    const factText = document.getElementById('lab-fact-text');
+                    if (factText) factText.textContent = 'Click for a fact!';
+                    const demo = document.getElementById('js-demo-4');
+                    if (demo) demo.textContent = 'Demo reset. Ready to try again!';
+                },
+                'light': () => {
+                    const light = document.getElementById('lab-light');
+                    if (light) light.textContent = '🔴';
+                    if (typeof labLightCurrent !== 'undefined') labLightCurrent = 0;
+                    const demo = document.getElementById('js-demo-1');
+                    if (demo) demo.textContent = 'Demo reset. Ready to try again!';
+                }
+            };
+            
+            if (resetActions[type]) {
+                resetActions[type]();
+                
+                // Announce to screen readers
+                const announcer = document.getElementById('sr-announce');
+                if (announcer) {
+                    announcer.textContent = `${type} demo reset`;
+                }
+            }
+        }
+
+        // Lab progress tracking
+        function updateLabProgress() {
+            const checkboxes = ['lab-a-done', 'lab-b-done', 'lab-c-done', 'lab-d-done'];
+            const checkedCount = checkboxes.filter(id => document.getElementById(id).checked).length;
+            
+            // Update checkbox labels
+            checkboxes.forEach(id => {
+                const checkbox = document.getElementById(id);
+                const label = checkbox.parentElement.querySelector('span');
+                const letter = id.split('-')[1].toUpperCase();
+                label.textContent = checkbox.checked ? `✅ ${letter}` : `☐ ${letter}`;
+            });
+            
+            // Show completion message when all 4 are done
+            const completionMessage = document.getElementById('lab-completion-message');
+            if (checkedCount === 4) {
+                completionMessage.style.display = 'block';
+                
+                // Add checkmark to Labs nav
+                const labsNavLink = document.querySelector('[href="#labs"]');
+                if (labsNavLink && !labsNavLink.textContent.includes('✅')) {
+                    labsNavLink.textContent = labsNavLink.textContent.replace('Play & Labs', 'Play & Labs ✅');
+                }
+            } else {
+                completionMessage.style.display = 'none';
+                
+                // Remove checkmark from Labs nav
+                const labsNavLink = document.querySelector('[href="#labs"]');
+                if (labsNavLink) {
+                    labsNavLink.textContent = labsNavLink.textContent.replace(' ✅', '');
+                }
+            }
+        }
+
+        // Celebration function with confetti and accessibility
+        function celebratePublication() {
+            const checkbox = document.getElementById('site-published');
+            const message = document.getElementById('celebration-message');
+            const confettiContainer = document.getElementById('confetti-container');
+            
+            if (checkbox.checked) {
+                message.style.display = 'block';
+                
+                // Announce to screen readers
+                const announcer = document.getElementById('sr-announce');
+                if (announcer) {
+                    announcer.textContent = 'Congratulations! Site publication celebrated';
+                }
+                
+                // Check for reduced motion preference
+                const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                
+                if (!prefersReducedMotion) {
+                    // Create subtle confetti animation
+                    confettiContainer.innerHTML = '';
+                    const colors = ['#0EA5E9', '#14B8A6', '#F59E0B', '#EF4444', '#8B5CF6'];
+                    
+                    for (let i = 0; i < 15; i++) {
+                        const confetti = document.createElement('div');
+                        confetti.style.cssText = `
+                            position: absolute;
+                            width: 8px;
+                            height: 8px;
+                            background: ${colors[Math.floor(Math.random() * colors.length)]};
+                            border-radius: 50%;
+                            left: ${Math.random() * 100}%;
+                            animation: confettiFall 2s ease-out forwards;
+                            animation-delay: ${Math.random() * 0.5}s;
+                        `;
+                        confettiContainer.appendChild(confetti);
+                    }
+                    
+                    // Add confetti animation keyframes if not already added
+                    if (!document.querySelector('#confetti-styles')) {
+                        const style = document.createElement('style');
+                        style.id = 'confetti-styles';
+                        style.textContent = `
+                            @keyframes confettiFall {
+                                0% {
+                                    transform: translateY(-20px) rotate(0deg);
+                                    opacity: 1;
+                                }
+                                100% {
+                                    transform: translateY(80px) rotate(360deg);
+                                    opacity: 0;
+                                }
+                            }
+                        `;
+                        document.head.appendChild(style);
+                    }
+                } else {
+                    // For users who prefer reduced motion, just show static celebration
+                    confettiContainer.innerHTML = '<div style="text-align: center; font-size: 2rem; padding: 20px;">🎉</div>';
+                }
+            } else {
+                message.style.display = 'none';
+                confettiContainer.innerHTML = '';
+            }
+        }
+
+        // Initialize progress bar for home section
+        document.getElementById('progressBar').style.width = '0%';
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9912f20dc3522b5c',t:'MTc2MDkwNDkwNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
